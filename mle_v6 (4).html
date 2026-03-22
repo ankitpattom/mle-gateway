@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLE Gateway Cargo — Gateway to the World</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#edf5fc;--bg2:#f4f9fd;--w:#fff;
+  --n:#08192e;--n2:#143560;--n3:#1f5299;
+  --sky:#daeef8;--sky2:#bcddf2;--sky3:#90c4e6;--sky4:#5ea8d8;
+  --bdr:#c3dbee;--bdr2:#ddedf8;
+  --t1:#0a1f38;--t2:#2b4870;--t3:#5878a0;--t4:#9db8d2;
+  --gold:#b5700a;--goldb:rgba(181,112,10,.09);--goldr:rgba(181,112,10,.2);
+  --grn:#0b6b3e;--grnb:rgba(11,107,62,.08);--grnl:#e2f5eb;
+  --red:#aa1a1a;--redb:rgba(170,26,26,.07);--redr:rgba(170,26,26,.18);
+  --org:#b85510;--orgb:rgba(184,85,16,.08);
+  --me:#b5700a;--eu:#1f5299;--sa:#0b6b3e;--cis:#5a2e96;--sea:#0a6e88;--tr:#9e4812;--ea:#8e206a;--sc:#3d5870;
+  --sh:0 1px 4px rgba(8,25,46,.07),0 3px 12px rgba(8,25,46,.05);
+  --sh2:0 4px 16px rgba(8,25,46,.12),0 12px 40px rgba(8,25,46,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--sky2)}
+h1{font-family:'DM Serif Display',serif;font-size:clamp(2.6rem,5.5vw,4.2rem);line-height:1.05;letter-spacing:-.025em}
+h2{font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,3.5vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+h3{font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+p{font-size:.95rem;line-height:1.72;color:var(--t2)}
+.mono{font-family:'JetBrains Mono',monospace}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:var(--sky);color:var(--n2)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr);box-shadow:0 1px 6px rgba(8,25,46,.06)}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-logo{width:34px;height:34px;background:var(--n);border-radius:8px;display:grid;place-items:center}
+.brand-logo svg{width:18px;height:18px;fill:#fff}
+.brand-name{font-size:.9rem;font-weight:700;color:var(--n);letter-spacing:-.02em;line-height:1}
+.brand-sub{font-size:.58rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--t4)}
+.nav-mid{display:flex;gap:2px}
+.nl{padding:6px 11px;border-radius:6px;background:transparent;border:none;color:var(--t2);font-size:.8rem;font-weight:500;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.nl:hover{background:var(--sky);color:var(--n)}
+.nl.active{background:var(--n);color:#fff}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-pill{font-size:.62rem;font-weight:700;letter-spacing:.03em;padding:4px 10px;border-radius:3px;background:var(--redb);color:var(--red);border:1px solid var(--redr);white-space:nowrap}
+.nav-btn{background:var(--n);color:#fff;border:none;border-radius:7px;padding:8px 18px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s}
+.nav-btn:hover{background:var(--n2)}
+
+/* PAGES */
+.page{display:none;padding-top:58px}
+.page.active{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-n{background:var(--n);color:#fff;padding:11px 22px;font-size:.88rem}.btn-n:hover{background:var(--n2)}
+.btn-sky{background:var(--sky);color:var(--n);border:1.5px solid var(--sky2);padding:10px 20px;font-size:.88rem}.btn-sky:hover{background:var(--sky2)}
+.btn-gold{background:var(--gold);color:#fff;padding:11px 22px;font-size:.88rem}.btn-gold:hover{opacity:.88}
+.btn-sm{padding:7px 14px;font-size:.76rem}
+.btn-xs{padding:4px 9px;font-size:.7rem}
+.btn-w{background:var(--w);color:var(--n);border:1.5px solid var(--bdr);padding:10px 20px;font-size:.88rem}.btn-w:hover{border-color:var(--n3);background:var(--bg)}
+
+/* FORMS */
+.fg{margin-bottom:12px}
+.fl{font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:4px;display:block}
+.fi{width:100%;background:var(--bg);border:1.5px solid var(--bdr);border-radius:7px;padding:9px 12px;color:var(--t1);font-size:.87rem;outline:none;font-family:'Plus Jakarta Sans',sans-serif;transition:border .2s}
+.fi:focus{border-color:var(--n);background:var(--w)}
+.fi::placeholder{color:var(--t4)}
+.fs{width:100%;background:var(--bg);border:1.5px solid var(--bdr);border-radius:7px;padding:9px 12px;color:var(--t1);font-size:.87rem;outline:none;font-family:'Plus Jakarta Sans',sans-serif}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* STATUS */
+.status{display:inline-flex;align-items:center;gap:4px;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:12px}
+.sdot{width:4px;height:4px;border-radius:50%;background:currentColor}
+.s-pending{background:var(--orgb);color:var(--org);border:1px solid rgba(184,85,16,.2)}
+.s-inprocess{background:var(--goldb);color:var(--gold);border:1px solid var(--goldr)}
+.s-reverted{background:var(--redb);color:var(--red);border:1px solid var(--redr)}
+.s-confirmed{background:var(--grnb);color:var(--grn);border:1px solid rgba(11,107,62,.2)}
+
+/* CARD */
+.card{background:var(--w);border:1px solid var(--bdr);border-radius:12px;box-shadow:var(--sh)}
+.cp{padding:20px 24px}.cps{padding:14px 18px}
+
+/* CHIPS */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--w);border:1.5px solid var(--bdr);border-radius:20px;padding:5px 13px;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--t2);transition:all .15s}
+.chip:hover{border-color:var(--n3);color:var(--n)}
+.chip.active{background:var(--n);color:#fff;border-color:var(--n)}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;background:var(--bg);border:1.5px solid var(--bdr);border-radius:8px;padding:3px}
+.tgl{padding:5px 14px;border-radius:5px;border:none;background:transparent;font-size:.78rem;font-weight:600;cursor:pointer;color:var(--t3);font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s}
+.tgl.active{background:var(--n);color:#fff}
+
+/* TICKER */
+.ticker{background:var(--n);padding:8px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:tk 45s linear infinite}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:center;gap:7px;padding:0 28px;font-size:.7rem;font-weight:500;color:rgba(210,230,248,.6)}
+.ti.hot{color:#fbbf24}.ti.ok{color:#6ee7b7}
+.ti-sep{color:rgba(141,200,238,.2)}
+
+/* ═══ HOME ═══ */
+.hero{background:var(--n);min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Male_island_from_air_cropped.jpg/1280px-Male_island_from_air_cropped.jpg') center/cover no-repeat;opacity:.15}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,rgba(8,25,46,.97) 40%,rgba(8,25,46,.6) 100%)}
+.hero-inner{position:relative;z-index:2;padding:64px 28px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}
+.hero-kicker{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky3);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.hero-kicker span{width:20px;height:1px;background:var(--sky3);opacity:.6;display:inline-block}
+.hero h1{color:#fff;margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--sky3)}
+.hero-p{font-size:1rem;color:rgba(208,228,246,.72);line-height:1.75;max-width:500px;margin-bottom:28px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+.hs-v{font-family:'DM Serif Display',serif;font-size:2.2rem;color:#fff;line-height:1}
+.hs-l{font-size:.65rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(180,210,238,.55);margin-top:4px}
+/* sector globe */
+.sector-globe{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px;backdrop-filter:blur(8px)}
+.sg-title{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky3);margin-bottom:16px}
+.sg-hub{text-align:center;padding:12px 0 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.sg-hub-code{font-family:'DM Serif Display',serif;font-size:3.2rem;color:#fff;line-height:1}
+.sg-hub-name{font-size:.68rem;color:rgba(180,210,238,.55);margin-top:4px}
+.sg-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sg-spoke{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 12px;cursor:pointer;transition:all .15s;display:flex;justify-content:space-between;align-items:center}
+.sg-spoke:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.sg-name{font-size:.75rem;font-weight:600;color:#fff}
+.sg-mt{font-family:'JetBrains Mono',monospace;font-size:.88rem;color:var(--sky3);font-weight:500}
+.sg-mtl{font-size:.58rem;color:rgba(180,210,238,.45)}
+.sg-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:9px 12px;background:rgba(31,82,153,.25);border:1px solid rgba(94,168,216,.18);border-radius:7px}
+.sg-total-l{font-size:.7rem;color:var(--sky3);font-weight:600}
+.sg-total-v{font-family:'JetBrains Mono',monospace;color:#fff;font-size:.95rem;font-weight:500}
+
+/* home sections */
+.sec{padding:52px 0}
+.sec-alt{background:var(--w);padding:52px 0}
+.sec-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.stat-2x2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.stat-box{border-radius:8px;padding:14px}
+.stat-box-v{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1;margin-bottom:4px}
+.stat-box-l{font-size:.72rem;font-weight:500;line-height:1.4}
+
+/* ═══ SPACE AVAILABILITY ═══ */
+.space-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.avail-alert{background:var(--redb);border:1px solid var(--redr);border-radius:8px;padding:11px 16px;display:flex;align-items:center;gap:9px;margin-bottom:20px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pp 1.5s infinite;flex-shrink:0}
+@keyframes pp{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.4}}
+
+/* shuttle board */
+.shuttle-board{card;overflow:hidden;margin-bottom:18px}
+.sb-header{background:var(--n);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-radius:12px 12px 0 0}
+.sb-title{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(210,235,252,.8)}
+.sb-live{display:flex;align-items:center;gap:5px;font-size:.65rem;font-weight:600;color:var(--sky3)}
+.sb-live-dot{width:5px;height:5px;border-radius:50%;background:var(--sky3);animation:pp 1.5s infinite}
+.flt-row{display:grid;grid-template-columns:88px 90px 1fr 130px 80px 90px;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--bdr2);transition:background .1s}
+.flt-row:last-child{border-bottom:none}
+.flt-row:hover{background:var(--bg)}
+.fr-badge{font-size:.65rem;font-weight:700;letter-spacing:.04em;background:var(--sky);color:var(--n);padding:2px 7px;border-radius:3px;display:inline-block}
+.fr-time{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:500;color:var(--n)}
+.fr-time-arr{font-size:.68rem;color:var(--t3);margin-top:1px}
+.fr-dest{font-size:.8rem;color:var(--t2);font-weight:500}
+.fr-cap-col{display:flex;flex-direction:column;gap:4px}
+.fr-bar-bg{height:5px;background:var(--sky);border-radius:3px;overflow:hidden}
+.fr-bar-f{height:100%;border-radius:3px;transition:width .6s}
+.fr-mt-label{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600}
+.fr-status-tag{font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:3px;text-align:center;white-space:nowrap}
+.s-avail{background:var(--grnb);color:var(--grn);border:1px solid rgba(11,107,62,.18)}
+.s-limited{background:var(--orgb);color:var(--org);border:1px solid rgba(184,85,16,.2)}
+.s-tight{background:var(--redb);color:var(--red);border:1px solid var(--redr)}
+.fr-book-col{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.fomo-lbl{font-size:.6rem;color:var(--org);font-weight:600;text-align:right;white-space:nowrap}
+
+/* sector summary cards */
+.sector-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.ss-card{background:var(--w);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.ss-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.ss-card:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
+.ss-sector{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.ss-avail{font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1;color:var(--n)}
+.ss-lbl{font-size:.65rem;color:var(--t3);margin-top:2px}
+.ss-bar-bg{height:3px;background:var(--sky);border-radius:2px;margin-top:8px;overflow:hidden}
+.ss-bar-f{height:100%;border-radius:2px}
+.ss-pct{font-size:.6rem;font-weight:700;color:var(--t3);margin-top:3px}
+
+/* routes table */
+.rt-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.rt-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.rt-tbl thead th{padding:9px 12px;text-align:left;font-size:.61rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);border-bottom:1.5px solid var(--bdr);background:var(--bg);cursor:pointer;white-space:nowrap}
+.rt-tbl thead th:hover{color:var(--n)}
+.rt-tbl tbody tr{border-bottom:1px solid var(--bdr2);cursor:pointer;transition:background .1s}
+.rt-tbl tbody tr:hover{background:var(--bg)}
+.rt-tbl td{padding:9px 12px;vertical-align:middle}
+.td-iata{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--n)}
+.td-sub{font-size:.63rem;color:var(--t3);font-weight:500;margin-top:1px}
+.ac-tag{display:inline-flex;align-items:center;gap:4px;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.wide-tag{background:rgba(31,82,153,.1);color:var(--eu);border:1px solid rgba(31,82,153,.2)}
+.narrow-tag{background:rgba(11,107,62,.08);color:var(--grn);border:1px solid rgba(11,107,62,.18)}
+.sec-tag2{display:inline-block;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.02em}
+.cap-bar{display:flex;align-items:center;gap:6px}
+.cb-bg{width:52px;height:3px;background:var(--sky);border-radius:2px}
+.cb-f{height:3px;border-radius:2px}
+.rate-v{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:600}
+.bk{background:var(--n);color:#fff;border:none;border-radius:5px;padding:5px 11px;font-size:.7rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:opacity .15s;white-space:nowrap}
+.bk:hover{opacity:.82}
+
+/* ═══ SHUTTLE ═══ */
+.shuttle-hero-bar{background:var(--n);padding:44px 0;position:relative;overflow:hidden}
+.shuttle-hero-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 120% at 80% 50%,rgba(31,82,153,.55) 0%,transparent 65%)}
+.route-banner{display:flex;align-items:center;gap:0;justify-content:center;position:relative;z-index:2}
+.rb-node{text-align:center}
+.rb-code{font-family:'DM Serif Display',serif;font-size:5rem;line-height:1;letter-spacing:-.04em}
+.rb-name{font-size:.72rem;font-weight:500;color:rgba(180,210,238,.55);margin-top:6px}
+.rb-mid{padding:0 28px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rb-line{width:140px;height:2px;background:linear-gradient(90deg,rgba(94,168,216,.25),rgba(94,168,216,.9),rgba(94,168,216,.25));position:relative}
+.rb-line::after{content:'▶';position:absolute;right:-9px;top:-8px;color:var(--sky3);font-size:11px}
+.rb-stats{display:flex;gap:18px;margin-top:4px}
+.rb-stat{font-size:.65rem;font-weight:600;color:var(--sky3);letter-spacing:.04em}
+.cap-stats-strip{display:flex;gap:0;margin-top:24px;position:relative;z-index:2;justify-content:center}
+.css-box{padding:16px 28px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.css-box:last-child{border-right:none}
+.css-v{font-family:'DM Serif Display',serif;font-size:1.6rem;color:#fff;line-height:1}
+.css-l{font-size:.6rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(180,210,238,.5);margin-top:4px}
+
+/* flowchart */
+.flowchart{background:var(--w);border:1px solid var(--bdr);border-radius:14px;padding:26px;margin:28px 0}
+.fc-label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:22px}
+.fc-flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:6px}
+.fc-node{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0}
+.fc-box{background:var(--bg);border:1.5px solid var(--bdr);border-radius:10px;padding:12px 16px;text-align:center;min-width:110px}
+.fc-box.hub{background:var(--n);border-color:var(--n)}
+.fc-box.hub .fc-box-name{color:#fff}
+.fc-box.hub .fc-box-sub{color:rgba(180,210,238,.55)}
+.fc-box-name{font-size:.82rem;font-weight:700;color:var(--n);line-height:1.2}
+.fc-box-sub{font-size:.62rem;color:var(--t3);line-height:1.4;margin-top:4px}
+.fc-arr{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 8px;flex-shrink:0}
+.fc-arr-line{width:32px;height:1.5px;background:var(--sky2);position:relative}
+.fc-arr-line::after{content:'▶';position:absolute;right:-9px;top:-6px;color:var(--sky4);font-size:9px}
+.fc-arr-lbl{font-size:.58rem;color:var(--t4);font-weight:600;white-space:nowrap}
+.fc-dests{background:var(--bg);border:1.5px dashed var(--bdr);border-radius:10px;padding:12px 14px;min-width:130px;flex-shrink:0}
+.fc-d-row{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:.72rem;font-weight:600;color:var(--t2);border-bottom:1px solid var(--bdr2)}
+.fc-d-row:last-child{border-bottom:none}
+.fc-d-dot{width:6px;height:6px;border-radius:1px;flex-shrink:0}
+
+/* AN-26 */
+.an26-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-bottom:28px}
+.an26-img{width:100%;height:280px;object-fit:cover;border-radius:10px;filter:saturate(.78) contrast(1.08)}
+.an26-cap{font-size:.67rem;color:var(--t3);margin-top:6px;font-style:italic}
+.spec-tbl{width:100%;border-collapse:collapse}
+.spec-tbl tr{border-bottom:1px solid var(--bdr2)}
+.spec-tbl tr:last-child{border-bottom:none}
+.spec-tbl td{padding:8px 0;font-size:.87rem}
+.spec-tbl td:first-child{font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);width:150px}
+.spec-tbl td:last-child{font-weight:600;color:var(--n)}
+
+/* schedule */
+.sched-grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sd-card{background:var(--w);border:1px solid var(--bdr);border-radius:8px;padding:12px;transition:border-color .15s}
+.sd-card:hover{border-color:var(--sky4)}
+.sd-day{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.sd-flt{padding:5px 0;border-bottom:1px solid var(--bdr2)}
+.sd-flt:last-of-type{border-bottom:none}
+.sd-fn{font-size:.58rem;font-weight:700;background:var(--n);color:#fff;padding:1px 5px;border-radius:2px;display:inline-block;margin-bottom:2px;letter-spacing:.04em}
+.sd-time{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:500;color:var(--n)}
+.sd-free{font-size:.63rem;font-weight:700;margin-top:2px}
+.sd-connects{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px}
+.sd-conn{font-size:.58rem;background:var(--bg);color:var(--n2);padding:1px 5px;border-radius:2px;font-weight:600}
+.fr-link-strip{background:var(--blueb,rgba(31,82,153,.06));border:1px solid rgba(31,82,153,.18);border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.fr-link-strip a{font-size:.82rem;font-weight:600;color:var(--n2);text-decoration:none}
+
+/* ═══ RATES ═══ */
+.rates-banner{background:var(--redb);border:1px solid var(--redr);border-radius:8px;padding:14px 18px;margin-bottom:22px}
+.rates-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:26px}
+.rc{background:var(--w);border:1px solid var(--bdr);border-radius:12px;padding:17px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.rc:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--sky3)}
+.rc-sec{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px}
+.rc-price{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1;color:var(--n);margin-bottom:2px}
+.rc-unit{font-size:.7rem;color:var(--t3)}
+.rc-from{font-size:.7rem;color:var(--t2);margin-top:6px}
+.rc-market{font-size:.7rem;background:var(--bg);padding:4px 8px;border-radius:4px;margin-top:6px}
+.rc-save{font-size:.65rem;font-weight:700;margin-top:5px}
+.rc-trend{font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:2px;display:inline-block;margin-top:4px}
+/* calc */
+.calc-layout{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+.est-result{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:13px;margin-top:10px}
+.er-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--bdr2);font-size:.82rem}
+.er-row:last-child{border-bottom:none}
+.er-l{color:var(--t2)}
+.er-v{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--n)}
+.er-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;margin-top:6px;border-top:1.5px solid var(--bdr)}
+.er-total-l{font-weight:700}
+.er-total-v{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--n)}
+
+/* ═══ SERVICES ═══ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.svc{background:var(--w);border:1px solid var(--bdr);border-radius:12px;padding:20px;transition:all .2s}
+.svc:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.svc-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:13px}
+.svc-title{font-size:.95rem;font-weight:700;color:var(--n);margin-bottom:6px}
+.svc-desc{font-size:.8rem;color:var(--t2);line-height:1.65}
+.svc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.svc-tag{font-size:.59rem;font-weight:700;background:var(--bg);color:var(--n2);padding:2px 7px;border-radius:3px}
+
+/* ═══ DASHBOARD ═══ */
+.dash-layout{display:grid;grid-template-columns:208px 1fr;min-height:calc(100vh - 58px)}
+.dash-sb{background:var(--n);padding:18px 0;position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto}
+.ds-header{padding:0 14px 16px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:12px}
+.ds-name{font-size:.85rem;font-weight:700;color:#fff}
+.ds-sub{font-size:.6rem;color:rgba(180,210,238,.4);font-weight:600;letter-spacing:.04em;margin-top:2px}
+.ds-section-lbl{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(180,210,238,.3);padding:8px 14px 4px}
+.dsb{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:1px 8px;background:transparent;border:none;border-radius:7px;padding:8px 10px;cursor:pointer;color:rgba(208,228,246,.6);font-size:.78rem;font-weight:500;transition:all .15s;text-align:left;font-family:'Plus Jakarta Sans',sans-serif}
+.dsb:hover{background:rgba(255,255,255,.06);color:#fff}
+.dsb.active{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.dsb svg{width:14px;height:14px;flex-shrink:0;opacity:.7}
+.dsb.active svg{opacity:1}
+.dash-main{background:var(--bg);overflow-y:auto}
+.dash-header{background:var(--w);border-bottom:1px solid var(--bdr);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.dh-title{font-size:1rem;font-weight:700;color:var(--n)}
+.dh-user{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--t2)}
+.dh-av{width:30px;height:30px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:var(--n)}
+.dash-content{padding:22px 24px}
+.dp{display:none}.dp.active{display:block}
+
+/* stat row */
+.st-row{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.st{background:var(--w);border:1px solid var(--bdr);border-radius:10px;padding:15px 18px;box-shadow:var(--sh)}
+.st-v{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--n);line-height:1;margin-bottom:3px}
+.st-l{font-size:.65rem;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.st-d{font-size:.63rem;font-weight:700;padding:2px 6px;border-radius:3px;margin-top:5px;display:inline-block}
+.d-ok{background:var(--grnb);color:var(--grn)}.d-warn{background:var(--orgb);color:var(--org)}.d-info{background:var(--sky);color:var(--n2)}
+
+/* charts */
+.charts-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:13px;margin-bottom:18px}
+.ch-card{background:var(--w);border:1px solid var(--bdr);border-radius:10px;padding:16px}
+.ch-title{font-size:.76rem;font-weight:700;color:var(--n);margin-bottom:12px}
+.ch-wrap{position:relative;height:178px}
+
+/* avail board */
+.avail-board{background:var(--w);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.ab-hdr{background:var(--bg);padding:11px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between}
+.ab-title{font-size:.76rem;font-weight:700;color:var(--n)}
+.ab-row{display:grid;grid-template-columns:80px 1fr 90px 90px 80px 80px;align-items:center;gap:8px;padding:9px 18px;border-bottom:1px solid var(--bdr2);cursor:pointer;transition:background .1s}
+.ab-row:last-child{border-bottom:none}
+.ab-row:hover{background:var(--bg)}
+.ab-iata{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--n)}
+.ab-city{font-size:.62rem;color:var(--t3)}
+.ab-bar-bg{flex:1;height:4px;background:var(--sky);border-radius:2px}
+.ab-bar-f{height:4px;border-radius:2px}
+.ab-mt{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;color:var(--n)}
+.ab-rate{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--gold)}
+.ab-fomo{font-size:.6rem;color:var(--org);font-weight:600}
+
+/* req table */
+.req-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.req-tbl thead th{padding:9px 12px;text-align:left;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);border-bottom:1.5px solid var(--bdr);background:var(--bg)}
+.req-tbl tbody tr{border-bottom:1px solid var(--bdr2);cursor:pointer;transition:background .1s}
+.req-tbl tbody tr:hover{background:var(--bg)}
+.req-tbl td{padding:9px 12px;vertical-align:middle}
+.req-id{font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;color:var(--n)}
+
+/* reminders */
+.reminder{background:var(--w);border:1px solid var(--bdr);border-radius:8px;padding:11px 14px;display:flex;gap:9px;margin-bottom:7px}
+.rem-icon{font-size:.95rem;flex-shrink:0;margin-top:1px}
+.rem-text{font-size:.8rem;color:var(--t2);line-height:1.5}
+.rem-text b{color:var(--n)}
+.rem-time{font-size:.63rem;color:var(--t3);margin-top:2px}
+
+/* cost preview */
+.cost-prev{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:13px;margin-bottom:10px}
+.cp-lbl{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+
+/* tracking */
+.tl-row{display:flex;align-items:flex-start;gap:0}
+.tl-nd{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.tl-nd::before{content:'';position:absolute;top:9px;right:-50%;left:50%;height:1.5px;background:var(--bdr)}
+.tl-nd:last-child::before{display:none}
+.tl-nd.done::before{background:var(--grn)}
+.tl-dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.65rem;font-weight:700;z-index:1;position:relative;background:var(--bg);border:1.5px solid var(--bdr);color:var(--t3)}
+.tl-nd.done .tl-dot{background:var(--grn);border-color:var(--grn);color:#fff}
+.tl-nd.cur .tl-dot{background:var(--n);border-color:var(--n);color:#fff;box-shadow:0 0 0 3px rgba(8,25,46,.1)}
+.tl-lbl{font-size:.6rem;font-weight:600;text-align:center;margin-top:5px;line-height:1.3;color:var(--t3)}
+.tl-nd.done .tl-lbl{color:var(--grn)}.tl-nd.cur .tl-lbl{color:var(--n);font-weight:700}
+
+/* fomo feed */
+.fomo-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bdr2);font-size:.77rem}
+.fomo-item:last-child{border-bottom:none}
+.fi-left{display:flex;flex-direction:column;gap:1px}
+.fi-co{color:var(--n);font-weight:600}
+.fi-dest{font-size:.65rem;color:var(--t3)}
+.fi-ago{font-size:.62rem;color:var(--t4)}
+
+/* toast */
+.toast{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--n);border-radius:10px;padding:12px 18px;display:flex;align-items:center;gap:9px;font-size:.84rem;color:#fff;transform:translateY(80px);opacity:0;transition:all .3s;max-width:360px;box-shadow:var(--sh2)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* FOOTER */
+footer{background:var(--n);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:48px}
+footer p{color:rgba(180,210,238,.5);font-size:.76rem}
+
+/* booking confirm */
+.book-confirm{display:none;background:var(--grnb);border:1px solid rgba(11,107,62,.2);border-radius:8px;padding:14px;margin-top:12px;text-align:center}
+.bc-id{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;color:var(--n);margin-bottom:4px}
+.bc-note{font-size:.78rem;color:var(--grn)}
+
+/* reg done */
+.reg-done{display:none;background:var(--grnb);border:1px solid rgba(11,107,62,.2);border-radius:8px;padding:11px;margin-top:10px;font-size:.8rem;color:var(--grn)}
+
+/* ── MOBILE NAV DRAWER ── */
+.mob-menu-btn{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:4px}
+.mob-menu-btn span{display:block;width:22px;height:2px;background:var(--n);border-radius:2px;transition:all .2s}
+.nav-drawer{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(8,25,46,.55);z-index:99;backdrop-filter:blur(4px)}
+.nav-drawer-inner{background:var(--w);padding:16px 0 24px;border-bottom:1px solid var(--bdr);box-shadow:0 8px 32px rgba(8,25,46,.15)}
+.nav-drawer-inner .nl{display:block;width:100%;text-align:left;padding:12px 24px;font-size:.9rem;border-radius:0;border-bottom:1px solid var(--bdr2)}
+.nav-drawer-inner .nl:last-child{border-bottom:none}
+.nav-drawer.open{display:block}
+
+@media(max-width:900px){
+  /* Nav */
+  .nav-mid{display:none}
+  .nav-r .nav-pill{display:none}
+  .nav-r .nav-btn{padding:7px 13px;font-size:.75rem}
+  .mob-menu-btn{display:flex}
+
+  /* Hero */
+  .hero-inner{grid-template-columns:1fr;padding:36px 20px 28px}
+  .hero h1{font-size:clamp(2rem,8vw,3rem)}
+  .hero-p{font-size:.9rem}
+  .hero-stats{gap:20px}
+  .hs-v{font-size:1.7rem}
+  .sector-globe{display:none}
+
+  /* Wrap */
+  .wrap{padding:0 16px}
+
+  /* Home sections */
+  .sec-grid-2{grid-template-columns:1fr}
+  .stat-2x2{grid-template-columns:1fr 1fr}
+
+  /* Space page */
+  .space-controls{gap:8px}
+  .sector-summary{grid-template-columns:1fr 1fr}
+  .flt-row{grid-template-columns:60px 80px 1fr 90px;gap:6px}
+  .flt-row .fr-book-col{display:none}
+  .rt-tbl thead th:nth-child(4),
+  .rt-tbl thead th:nth-child(5),
+  .rt-tbl tbody td:nth-child(4),
+  .rt-tbl tbody td:nth-child(5){display:none}
+  .rt-controls{flex-direction:column;align-items:stretch}
+  .rt-controls .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+
+  /* Shuttle */
+  .shuttle-hero-bar{padding:28px 0}
+  .rb-code{font-size:3rem}
+  .rb-line{width:80px}
+  .cap-stats-strip{flex-wrap:wrap}
+  .css-box{padding:10px 16px;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);flex:1 1 45%}
+  .an26-layout{grid-template-columns:1fr}
+  .sched-grid7{grid-template-columns:repeat(3,1fr)}
+
+  /* Services */
+  .svc-grid{grid-template-columns:1fr}
+
+  /* Rates */
+  .rates-grid{grid-template-columns:1fr 1fr}
+  .calc-layout{grid-template-columns:1fr}
+  /* hide sector and airports col on small screens */
+  .rates-tbl-wrap{overflow-x:auto}
+
+  /* Dashboard */
+  .dash-layout{grid-template-columns:1fr}
+  .dash-sb{display:none}
+  .dash-mob-nav{display:flex}
+  .st-row{grid-template-columns:1fr 1fr}
+  .charts-row{grid-template-columns:1fr}
+  /* overview main grid */
+  #dp-overview > div[style*="grid-template-columns:1.4fr"]{display:flex !important;flex-direction:column !important}
+  #dp-overview > div[style*="grid-template-columns:1fr 1fr"]{display:flex !important;flex-direction:column !important}
+  .ch-wrap{height:140px}
+  /* book form */
+  .form-row{grid-template-columns:1fr}
+  #dp-book > div[style*="grid-template-columns"]{display:flex !important;flex-direction:column !important}
+  /* register */
+  #dp-register > div[style*="grid-template-columns"]{display:flex !important;flex-direction:column !important}
+
+  /* Country rate table — make scrollable */
+  .card table{min-width:620px}
+
+  /* Flowchart — stack vertically */
+  .fc-flow{flex-direction:column;align-items:stretch;gap:0}
+  .fc-arr{flex-direction:row;padding:6px 0;justify-content:flex-start}
+  .fc-arr-line{width:40px}
+  .fc-dests{min-width:unset}
+  .fc-box{min-width:unset}
+
+  /* General text scale */
+  h1{font-size:clamp(1.9rem,7vw,2.8rem)}
+  h2{font-size:clamp(1.4rem,5vw,2rem)}
+
+  /* Footer */
+  footer{flex-direction:column;gap:6px;padding:18px 16px}
+}
+
+@media(max-width:520px){
+  .rates-grid{grid-template-columns:1fr}
+  .sector-summary{grid-template-columns:1fr}
+  .sched-grid7{grid-template-columns:repeat(2,1fr)}
+  .stat-2x2{grid-template-columns:1fr}
+  .hero-stats{gap:14px}
+  .hs-v{font-size:1.5rem}
+  .flt-row{grid-template-columns:55px 75px 1fr 70px;gap:4px;padding:10px 12px}
+  .ss-card{padding:10px 12px}
+  .st-row{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+
+/* Mobile dashboard tab bar */
+.dash-mob-nav{display:none;background:var(--n);padding:0;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.1);position:sticky;top:58px;z-index:10;-webkit-overflow-scrolling:touch}
+.dmn-btn{flex-shrink:0;background:none;border:none;color:rgba(208,228,246,.6);font-size:.72rem;font-weight:600;padding:10px 14px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s}
+.dmn-btn.active{color:#fff;border-bottom-color:var(--sky3)}
+@media(max-width:900px){.dash-mob-nav{display:flex}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" onclick="gp('home')">
+    <div class="brand-logo"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div>
+    <div><div class="brand-name">MLE Gateway Cargo</div><div class="brand-sub">Operated by Gorod Aviation</div></div>
+  </div>
+  <div class="nav-mid">
+    <button class="nl active" onclick="gp('home')">Home</button>
+    <button class="nl" onclick="gp('space')">Space Availability</button>
+    <button class="nl" onclick="gp('shuttle')">Air Shuttle</button>
+    <button class="nl" onclick="gp('services')">Services</button>
+    <button class="nl" onclick="gp('rates')">Rates</button>
+    <button class="nl" onclick="gp('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-r">
+    <div class="nav-pill">India–EU +80% ↑ · space filling</div>
+    <button class="nav-btn" onclick="gd('book')">Request Space</button>
+    <button class="mob-menu-btn" id="mobMenuBtn" onclick="toggleMobMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div class="nav-drawer" id="navDrawer" onclick="closeMobMenu()">
+  <div class="nav-drawer-inner" onclick="event.stopPropagation()">
+    <button class="nl" onclick="gp('home');closeMobMenu()">Home</button>
+    <button class="nl" onclick="gp('space');closeMobMenu()">Space Availability</button>
+    <button class="nl" onclick="gp('shuttle');closeMobMenu()">Air Shuttle</button>
+    <button class="nl" onclick="gp('services');closeMobMenu()">Services</button>
+    <button class="nl" onclick="gp('rates');closeMobMenu()">Rates</button>
+    <button class="nl" onclick="gp('dashboard');closeMobMenu()">Dashboard</button>
+    <div style="padding:12px 24px 0"><button class="btn btn-n" style="width:100%;justify-content:center;padding:12px" onclick="gd('book');closeMobMenu()">Request Space →</button></div>
+  </div>
+</div>
+
+<!-- ════ HOME ════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker"><span></span>Operated by Gorod Aviation</div>
+        <h1>MLE.<br><em>Gateway to the World.</em></h1>
+        <p class="hero-p">Velana International sits at the crossroads of Indian Ocean trade — connecting South India's exports to Dubai, London, Singapore, Moscow and 28 more cities through a daily cargo shuttle and widebody belly network.</p>
+        <div class="hero-btns">
+          <button class="btn btn-gold" onclick="gp('space')">Check availability</button>
+          <button class="btn" style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#fff;padding:10px 20px;font-size:.88rem" onclick="gp('rates')">Get a rate</button>
+          <button class="btn" style="background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);color:rgba(220,238,250,.75);padding:10px 20px;font-size:.82rem" onclick="gp('shuttle')">Shuttle info</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-v">2,642</div><div class="hs-l">MT belly / week</div></div>
+          <div><div class="hs-v">264</div><div class="hs-l">MT available / day</div></div>
+          <div><div class="hs-v">3×</div><div class="hs-l">Daily feeders</div></div>
+          <div><div class="hs-v">31</div><div class="hs-l">Destinations</div></div>
+        </div>
+      </div>
+      <div class="sector-globe">
+        <div class="sg-title">MLE onward capacity · MT / week</div>
+        <div class="sg-hub"><div class="sg-hub-code">MLE</div><div class="sg-hub-name">Velana International · Indian Ocean Hub</div></div>
+        <div class="sg-grid" id="sgGrid"></div>
+        <div class="sg-total"><span class="sg-total-l">Total weekly belly</span><span class="sg-total-v">2,642 MT</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" id="tickerEl"></div>
+
+  <!-- WHY MLE -->
+  <div class="sec-alt">
+    <div class="wrap">
+      <div class="sec-grid-2">
+        <div>
+          <div class="tag">The MLE advantage</div>
+          <h2 style="margin:10px 0 14px;color:var(--n)">South India's fastest path to the world</h2>
+          <p style="margin-bottom:20px">Middle East conflict has grounded 40% of South Asia's air cargo capacity. Rates to Europe hit $4.37–$6/kg on spot. MLE Gateway offers an open corridor — 1,849 MT of available belly capacity per week across 63 weekly routes, fed by a daily AN-26 shuttle from Thiruvananthapuram.</p>
+          <div class="stat-2x2">
+            <div class="stat-box" style="background:var(--redb);border:1px solid var(--redr)"><div class="stat-box-v" style="color:var(--red)">–40%</div><div class="stat-box-l" style="color:var(--t2)">S. Asia air capacity grounded (WorldACD)</div></div>
+            <div class="stat-box" style="background:var(--redb);border:1px solid var(--redr)"><div class="stat-box-v" style="color:var(--red)">$4.37+</div><div class="stat-box-l" style="color:var(--t2)">India–Europe spot rate (FAX Mar 2026)</div></div>
+            <div class="stat-box" style="background:var(--grnb);border:1px solid rgba(11,107,62,.18)"><div class="stat-box-v" style="color:var(--grn)">1,849 MT</div><div class="stat-box-l" style="color:var(--t2)">Available belly/week through MLE through MLE</div></div>
+            <div class="stat-box" style="background:var(--sky);border:1px solid var(--sky2)"><div class="stat-box-v" style="color:var(--n)">3×/day</div><div class="stat-box-l" style="color:var(--t2)">TRV→MLE feeder flights · 16.5 MT daily</div></div>
+          </div>
+          <button class="btn btn-n" onclick="gp('space')">View available space →</button>
+        </div>
+        <div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Male_island_from_air_cropped.jpg/1280px-Male_island_from_air_cropped.jpg" alt="Velana International Airport" style="width:100%;height:340px;object-fit:cover;border-radius:14px;filter:saturate(.82) contrast(1.06)" onerror="this.closest('div').style.background='var(--sky)'">
+          <div style="font-size:.68rem;color:var(--t3);margin-top:7px;font-style:italic">Velana International Airport (MLE) — Indian Ocean cargo hub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARGO POTENTIAL -->
+  <div class="sec">
+    <div class="wrap">
+      <div class="tag" style="margin-bottom:10px">Cargo movement potential</div>
+      <h2 style="margin-bottom:8px;color:var(--n)">What moves through MLE Gateway</h2>
+      <p style="margin-bottom:28px;max-width:560px">South India's production clusters are within 2 hours of MLE — feeding global demand across 7 sectors.</p>
+      <div class="svc-grid" id="cargoGrid"></div>
+    </div>
+  </div>
+
+  <!-- MARKET NEWS -->
+  <div class="sec-alt">
+    <div class="wrap">
+      <div class="tag" style="margin-bottom:10px">Market intelligence</div>
+      <h2 style="margin-bottom:22px;color:var(--n)">Why now</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" id="newsGrid"></div>
+    </div>
+  </div>
+
+  <footer><p>MLE Gateway Cargo — Indian Ocean Air Freight Hub<br>Operated by <strong style="color:rgba(210,230,248,.8)">Gorod Aviation</strong></p><p>info@gorod.agency</p></footer>
+</div>
+
+<!-- ════ SPACE AVAILABILITY ════ -->
+<div class="page" id="page-space">
+  <div class="wrap" style="padding-top:32px;padding-bottom:56px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <div><div class="tag" style="margin-bottom:6px">Live availability</div><h2 style="color:var(--n)">Space availability</h2></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="toggle-wrap" id="viewToggle">
+          <button class="tgl active" onclick="setView('daily',this)">Daily</button>
+          <button class="tgl" onclick="setView('weekly',this)">Weekly</button>
+        </div>
+        <button class="btn btn-n btn-sm" onclick="gd('book')">Request space →</button>
+      </div>
+    </div>
+
+    <div class="avail-alert">
+      <div class="pulse"></div>
+      <div style="font-size:.82rem;color:var(--red);font-weight:600">Capacity surge active · March 2026 — India–EU capacity –40%. MLE corridor fully operational. Gulf sector space filling fast.</div>
+    </div>
+
+    <!-- Shuttle board (today's flights) -->
+    <div class="card" style="overflow:hidden;margin-bottom:18px">
+      <div class="sb-header">
+        <span class="sb-title">TRV → MLE · Today's shuttle flights</span>
+        <span class="sb-live"><span class="sb-live-dot"></span>Live</span>
+      </div>
+      <div id="shuttleBoard"></div>
+    </div>
+
+    <!-- Sector summary -->
+    <div class="sector-summary" id="sectorSummary"></div>
+
+    <!-- Routes table -->
+    <div style="margin-bottom:12px">
+      <div class="tag" style="margin-bottom:10px">MLE onward routes — all sectors</div>
+      <div class="rt-controls">
+        <div class="chips" id="spaceChips" style="flex:1"></div>
+        <select class="fs" id="spCountry" style="width:auto;font-size:.77rem;padding:5px 10px" onchange="renderSpaceRoutes()"><option value="">All countries</option></select>
+        <div class="toggle-wrap" id="acToggle">
+          <button class="tgl active" onclick="setAcFilter('all',this)">All aircraft</button>
+          <button class="tgl" onclick="setAcFilter('wide',this)">Widebody</button>
+          <button class="tgl" onclick="setAcFilter('narrow',this)">Narrowbody</button>
+        </div>
+        <input class="fi" id="spSearch" placeholder="Search…" style="max-width:170px;font-size:.78rem;padding:6px 10px" oninput="renderSpaceRoutes()">
+      </div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div style="overflow-x:auto">
+        <table class="rt-tbl">
+          <thead><tr>
+            <th>Destination</th><th>Country</th><th>Airline</th><th>Flight</th><th>Aircraft</th><th>Sector</th>
+            <th id="hDailyCap" onclick="sortSp('daily_belly')" style="cursor:pointer">Daily cap ↕</th>
+            <th id="hWeeklyCap" onclick="sortSp('belly_mt')" style="cursor:pointer">Weekly cap ↕</th>
+            <th id="hAvail" onclick="sortSp('avail_mt')" style="cursor:pointer">Available ↓</th>
+            <th>Rate from</th><th></th>
+          </tr></thead>
+          <tbody id="spaceBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between">
+      <div id="spaceCount" style="font-size:.78rem;color:var(--t3)"></div>
+      <a href="https://www.flightradar24.com/data/airports/mle" target="_blank" style="font-size:.74rem;font-weight:600;color:var(--n2);text-decoration:none">Live MLE traffic on FlightRadar24 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SHUTTLE ════ -->
+<div class="page" id="page-shuttle">
+  <div class="shuttle-hero-bar">
+    <div class="wrap">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky3);margin-bottom:16px;position:relative;z-index:2">Gorod Aviation · Feeder shuttle service</div>
+      <div class="route-banner">
+        <div class="rb-node"><div class="rb-code" style="color:white">TRV</div><div class="rb-name" style="color:rgba(180,210,238,.55)">Thiruvananthapuram<br>Kerala, India</div></div>
+        <div class="rb-mid">
+          <div class="rb-line"></div>
+          <div class="rb-stats"><span class="rb-stat">609 km</span><span class="rb-stat">·</span><span class="rb-stat">1h 25m</span><span class="rb-stat">·</span><span class="rb-stat">3 departures / day</span></div>
+        </div>
+        <div class="rb-node"><div class="rb-code" style="color:var(--sky3)">MLE</div><div class="rb-name" style="color:rgba(180,210,238,.55)">Velana International<br>Maldives</div></div>
+      </div>
+      <div class="cap-stats-strip">
+        <div class="css-box"><div class="css-v">5.5 MT</div><div class="css-l">Per flight</div></div>
+        <div class="css-box"><div class="css-v">16.5 MT</div><div class="css-l">Daily capacity</div></div>
+        <div class="css-box"><div class="css-v">115.5 MT</div><div class="css-l">Weekly capacity</div></div>
+        <div class="css-box"><div class="css-v">3</div><div class="css-l">Flights / day</div></div>
+        <div class="css-box"><div class="css-v">21</div><div class="css-l">Sectors / week</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:32px;padding-bottom:56px">
+
+    <!-- FLOWCHART -->
+    <div style="background:var(--n);border-radius:16px;padding:32px 28px;margin:28px 0;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(31,82,153,.4) 0%,transparent 65%);pointer-events:none"></div>
+      <div style="position:relative;z-index:2">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky3);margin-bottom:6px">Cargo flow · end-to-end</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff;margin-bottom:24px">South India → MLE → The World</div>
+
+        <!-- STEP ROW -->
+        <div style="display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:4px">
+
+          <!-- STEP 1: Hinterland -->
+          <div style="flex-shrink:0;width:160px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 14px">
+            <div style="font-size:1.6rem;margin-bottom:8px">🌾</div>
+            <div style="font-size:.78rem;font-weight:700;color:#fff;margin-bottom:5px">South India</div>
+            <div style="font-size:.65rem;color:rgba(180,210,238,.6);line-height:1.5">Kerala · Tamil Nadu<br>Kollam · Kochi<br>Kanyakumari</div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:.58rem;background:rgba(181,112,10,.2);color:#fbbf24;padding:2px 6px;border-radius:3px;font-weight:600">🐟 Seafood 50 MT/day</span>
+              <span style="font-size:.58rem;background:rgba(181,112,10,.2);color:#fbbf24;padding:2px 6px;border-radius:3px;font-weight:600">💊 Pharma · ♦ Gems</span>
+              <span style="font-size:.58rem;background:rgba(181,112,10,.2);color:#fbbf24;padding:2px 6px;border-radius:3px;font-weight:600">🌶 Spices · 📱 Tech</span>
+            </div>
+          </div>
+
+          <!-- ARROW 1 -->
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:90px">
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;white-space:nowrap">CBIC bonded</div>
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;white-space:nowrap">Reefer trucks</div>
+            <div style="width:60px;height:2px;background:linear-gradient(90deg,rgba(94,168,216,.2),var(--sky3));position:relative">
+              <span style="position:absolute;right:-8px;top:-7px;color:var(--sky3);font-size:10px">▶</span>
+            </div>
+          </div>
+
+          <!-- STEP 2: TRV -->
+          <div style="flex-shrink:0;width:170px;background:rgba(31,82,153,.25);border:1.5px solid rgba(94,168,216,.3);border-radius:12px;padding:16px 14px">
+            <div style="font-size:1.6rem;margin-bottom:8px">✈</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;margin-bottom:2px">TRV</div>
+            <div style="font-size:.65rem;color:rgba(180,210,238,.6);margin-bottom:8px">Thiruvananthapuram Int'l</div>
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:.6rem;color:rgba(210,230,248,.8)">📦 Cargo terminal</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.8)">🏭 Bonded warehouse</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.8)">❄ Cold chain staging</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.8)">📋 Customs clearance</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.8)">🔍 Security screening</span>
+            </div>
+          </div>
+
+          <!-- ARROW 2 -->
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:100px">
+            <div style="font-size:.58rem;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;white-space:nowrap">AN-26 freighter</div>
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.55);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;white-space:nowrap">3× daily</div>
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.55);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;white-space:nowrap">5.5 MT · 1h 25m</div>
+            <div style="width:60px;height:2px;background:linear-gradient(90deg,rgba(94,168,216,.3),#fbbf24);position:relative">
+              <span style="position:absolute;right:-8px;top:-7px;color:#fbbf24;font-size:10px">▶</span>
+            </div>
+            <div style="font-size:.55rem;color:rgba(180,210,238,.4);margin-top:4px;white-space:nowrap">+ return ferry</div>
+          </div>
+
+          <!-- STEP 3: MLE HUB -->
+          <div style="flex-shrink:0;width:175px;background:linear-gradient(135deg,rgba(31,82,153,.5),rgba(10,30,60,.6));border:2px solid rgba(94,168,216,.5);border-radius:12px;padding:16px 14px;position:relative">
+            <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#fbbf24;color:var(--n);font-size:.55rem;font-weight:800;padding:2px 10px;border-radius:0 0 6px 6px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap">MAIN HUB</div>
+            <div style="font-size:1.6rem;margin-bottom:8px;margin-top:8px">🌐</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:#fff;margin-bottom:2px">MLE</div>
+            <div style="font-size:.65rem;color:rgba(180,210,238,.6);margin-bottom:8px">Velana International</div>
+            <div style="display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:.6rem;color:rgba(210,230,248,.85)">🏭 Own transshipment facility</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.85)">🏭 Bonded warehouse (MLE)</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.85)">❄ Cold chain bays</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.85)">📋 MLE customs liaison</span>
+              <span style="font-size:.6rem;color:rgba(210,230,248,.85)">🔗 ULD build-up & transfer</span>
+            </div>
+            <div style="margin-top:8px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);border-radius:5px;padding:4px 8px;font-size:.6rem;color:#fbbf24;font-weight:600;text-align:center">264 MT available daily</div>
+          </div>
+
+          <!-- ARROW 3 -->
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:90px">
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;white-space:nowrap">Widebody belly</div>
+            <div style="font-size:.58rem;font-weight:700;color:rgba(180,210,238,.6);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;white-space:nowrap">63 routes</div>
+            <div style="width:60px;height:2px;background:linear-gradient(90deg,rgba(94,168,216,.3),rgba(94,168,216,.9));position:relative">
+              <span style="position:absolute;right:-8px;top:-7px;color:var(--sky3);font-size:10px">▶</span>
+            </div>
+          </div>
+
+          <!-- STEP 4: World -->
+          <div style="flex:1;min-width:160px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 14px">
+            <div style="font-size:1.6rem;margin-bottom:8px">🌍</div>
+            <div style="font-size:.78rem;font-weight:700;color:#fff;margin-bottom:10px">31 Destinations</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--me);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">Middle East</b> · DXB DOH AUH JED</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--eu);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">Europe</b> · LHR FRA VIE ZRH</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--sea);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">SE Asia</b> · SIN KUL BKK</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--cis);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">CIS</b> · SVO VKO ALA TAS</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--tr);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">Turkey</b> · IST</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--ea);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">East Asia</b> · PVG PKX KMG</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:2px;background:var(--sa);flex-shrink:0"></div><span style="font-size:.63rem;color:rgba(210,230,248,.8)"><b style="color:#fff">South Asia</b> · CMB DAC</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM STATS STRIP -->
+        <div style="display:flex;gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:120px;text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.08)">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fbbf24">264 MT</div>
+            <div style="font-size:.6rem;color:rgba(180,210,238,.5);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Available / day</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.08)">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff">1,849 MT</div>
+            <div style="font-size:.6rem;color:rgba(180,210,238,.5);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Available / week</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.08)">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--sky3)">16.5 MT</div>
+            <div style="font-size:.6rem;color:rgba(180,210,238,.5);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Shuttle capacity / day</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.08)">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:#fff">63</div>
+            <div style="font-size:.6rem;color:rgba(180,210,238,.5);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Weekly routes</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:0 12px">
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--sky3)">1h 25m</div>
+            <div style="font-size:.6rem;color:rgba(180,210,238,.5);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">TRV → MLE block time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AN-26 -->
+    <div class="tag" style="margin-bottom:14px">Fleet</div>
+    <div class="an26-layout">
+      <div>
+        <img class="an26-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/An-26_of_Skol_airline.jpg/1280px-An-26_of_Skol_airline.jpg" alt="Antonov AN-26 freighter" onerror="this.style.height='160px';this.style.background='var(--sky)'">
+        <div class="an26-cap">Antonov AN-26 — twin-engine rear-loading turboprop freighter</div>
+        <div style="margin-top:12px">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Antonov_An-26_interior.jpg/800px-Antonov_An-26_interior.jpg" alt="AN-26 cargo hold" style="width:100%;height:150px;object-fit:cover;border-radius:8px;filter:saturate(.7) contrast(1.1)" onerror="this.style.display='none'">
+          <div class="an26-cap">AN-26 cargo hold — 5,500 kg max payload · rear ramp loading</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;color:var(--n)">Antonov AN-26 — Feeder freighter</h3>
+        <p style="font-size:.87rem;margin-bottom:14px">The AN-26 is purpose-matched for the TRV–MLE corridor. Its rear loading ramp and internal crane allow direct pallet loading without specialist ground equipment — and its 5.5 MT payload maps precisely to Kerala's daily export consolidation volumes. Short-field capable, turboprop-efficient, and capable of cold-chain ULDs.</p>
+        <table class="spec-tbl">
+          <tr><td>Max payload</td><td>5,500 kg per sector</td></tr>
+          <tr><td>Range</td><td>2,550 km fully loaded</td></tr>
+          <tr><td>Cruise speed</td><td>440 km/h</td></tr>
+          <tr><td>TRV → MLE</td><td>609 km · 1h 25m</td></tr>
+          <tr><td>Turnaround (MLE)</td><td>45 minutes</td></tr>
+          <tr><td>Loading system</td><td>Rear ramp + internal crane</td></tr>
+          <tr><td>Cargo types</td><td>Pallets · ULDs · bulk</td></tr>
+          <tr><td>Daily capacity</td><td>16.5 MT (3 flights)</td></tr>
+          <tr><td>Weekly capacity</td><td>115.5 MT (21 sectors)</td></tr>
+        </table>
+        <div class="fr-link-strip">
+          <div><div style="font-size:.82rem;font-weight:600;color:var(--n)">Track shuttle live on FlightRadar24</div><div style="font-size:.72rem;color:var(--t3);margin-top:2px">TRV–MLE corridor real-time movements</div></div>
+          <a href="https://www.flightradar24.com/data/airports/mle/arrivals" target="_blank" class="btn btn-n btn-sm">Open →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="tag" style="margin-bottom:12px">Weekly schedule</div>
+    <div class="sched-grid7" id="schedGrid"></div>
+  </div>
+</div>
+
+<!-- ════ SERVICES ════ -->
+<div class="page" id="page-services">
+  <div class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <div class="tag" style="margin-bottom:10px">End-to-end cargo solutions</div>
+    <h2 style="margin-bottom:8px;color:var(--n)">Services</h2>
+    <p style="margin-bottom:28px;max-width:540px">From hinterland pickup to final delivery — built around our TRV–MLE shuttle and MLE transshipment facility.</p>
+
+    <!-- TRV BONDED WAREHOUSE FEATURED -->
+    <div style="background:linear-gradient(108deg,var(--n) 0%,var(--n2) 100%);border-radius:14px;padding:28px 32px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center">
+      <div style="width:56px;height:56px;background:rgba(255,255,255,.1);border-radius:12px;display:grid;place-items:center;font-size:1.6rem;flex-shrink:0">🏭</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div style="font-size:1.1rem;font-weight:700;color:#fff">Bonded Warehouse — TRV</div>
+          <span style="font-size:.6rem;font-weight:700;background:var(--sky3);color:var(--n);padding:3px 9px;border-radius:3px;letter-spacing:.04em">OWN FACILITY</span>
+        </div>
+        <p style="font-size:.88rem;color:rgba(210,230,248,.8);line-height:1.7;margin-bottom:12px">Own-operated CBIC-bonded warehouse at Thiruvananthapuram International Airport cargo terminal. Goods are held under customs bond pending uplift — no import duty payable during storage. Temperature-controlled bays for perishables and pharma, consolidation staging, and priority uplift coordination directly linked to AN-26 shuttle schedule.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:.65rem;font-weight:700;background:rgba(255,255,255,.1);color:rgba(210,230,248,.8);padding:3px 9px;border-radius:3px">CBIC bonded</span>
+          <span style="font-size:.65rem;font-weight:700;background:rgba(255,255,255,.1);color:rgba(210,230,248,.8);padding:3px 9px;border-radius:3px">Cold room bays</span>
+          <span style="font-size:.65rem;font-weight:700;background:rgba(255,255,255,.1);color:rgba(210,230,248,.8);padding:3px 9px;border-radius:3px">24/7 access</span>
+          <span style="font-size:.65rem;font-weight:700;background:rgba(255,255,255,.1);color:rgba(210,230,248,.8);padding:3px 9px;border-radius:3px">Pre-clearance staging</span>
+          <span style="font-size:.65rem;font-weight:700;background:rgba(255,255,255,.1);color:rgba(210,230,248,.8);padding:3px 9px;border-radius:3px">Priority uplift</span>
+        </div>
+      </div>
+      <button class="btn" style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff;padding:10px 20px;font-size:.82rem;white-space:nowrap;align-self:center" onclick="gd('book')">Enquire →</button>
+    </div>
+
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+  <footer><p>MLE Gateway Cargo · Operated by <strong style="color:rgba(210,230,248,.8)">Gorod Aviation</strong></p><p>info@gorod.agency</p></footer>
+</div>
+
+<!-- ════ RATES ════ -->
+<div class="page" id="page-rates">
+  <div class="wrap" style="padding-top:40px;padding-bottom:56px">
+    <div class="tag" style="margin-bottom:10px">Published tariff</div>
+    <h2 style="margin-bottom:6px;color:var(--n)">All-inclusive rates</h2>
+    <p style="margin-bottom:24px;max-width:600px">All prices are all-inclusive from TRV — covering feeder shuttle (including return ferry), MLE own-facility handling, onward belly freight, and standard surcharges. Four service tiers available. Contact us for firm quotes and volume contracts.</p>
+
+    <!-- TIER LEGEND -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+      <div style="display:flex;align-items:center;gap:6px;background:var(--grnb);border:1px solid rgba(11,107,62,.18);border-radius:6px;padding:6px 12px"><span style="font-size:.7rem;font-weight:700;color:var(--grn)">ECONOMY</span><span style="font-size:.7rem;color:var(--t2)">Standard · 3–5 day connection</span></div>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--goldb);border:1px solid var(--goldr);border-radius:6px;padding:6px 12px"><span style="font-size:.7rem;font-weight:700;color:var(--gold)">PRIORITY</span><span style="font-size:.7rem;color:var(--t2)">Next available · 1–2 days</span></div>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--sky);border:1px solid var(--sky2);border-radius:6px;padding:6px 12px"><span style="font-size:.7rem;font-weight:700;color:var(--n2)">PREMIUM</span><span style="font-size:.7rem;color:var(--t2)">Guaranteed next departure · same-day MLE</span></div>
+      <div style="display:flex;align-items:center;gap:6px;background:var(--redb);border:1px solid var(--redr);border-radius:6px;padding:6px 12px"><span style="font-size:.7rem;font-weight:700;color:var(--red)">DG ECONOMY</span><span style="font-size:.7rem;color:var(--t2)">IATA DGR Class 3/6/9 · includes surcharge</span></div>
+    </div>
+
+    <!-- SECTOR RATE CARDS -->
+    <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px">By sector</div>
+    <div class="rates-grid" id="rateCards" style="margin-bottom:32px"></div>
+
+    <!-- COUNTRY RATE TABLE -->
+    <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px">By country / destination</div>
+    <div class="card" style="overflow:hidden;margin-bottom:32px">
+      <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:.86rem;min-width:580px">
+        <thead>
+          <tr style="background:var(--bg);border-bottom:1.5px solid var(--bdr)">
+            <th style="padding:10px 16px;text-align:left;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)">Country</th>
+            <th style="padding:10px 16px;text-align:left;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)">Airports</th>
+            <th style="padding:10px 16px;text-align:left;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)">Sector</th>
+            <th style="padding:10px 16px;text-align:right;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--grn)">Economy</th>
+            <th style="padding:10px 16px;text-align:right;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)">Priority</th>
+            <th style="padding:10px 16px;text-align:right;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--n2)">Premium</th>
+            <th style="padding:10px 16px;text-align:right;font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--red)">DG Economy</th>
+          </tr>
+        </thead>
+        <tbody id="countryRateTable">
+          <!-- ── Middle East ── -->
+          <tr style="background:rgba(181,112,10,.08)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b5700a">Middle East</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">UAE</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">DXB · AUH · SHJ · DWC</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(181,112,10,.1);color:#b5700a">Middle East</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$5.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#b5700a">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Qatar</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">DOH</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(181,112,10,.1);color:#b5700a">Middle East</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$5.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#b5700a">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Saudi Arabia</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">JED · RUH · RSI</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(181,112,10,.1);color:#b5700a">Middle East</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$5.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#b5700a">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Bahrain</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">BAH</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(181,112,10,.1);color:#b5700a">Middle East</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$5.60</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#b5700a">$8.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.10</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── Europe ── -->
+          <tr style="background:rgba(31,82,153,.08)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f5299">Europe</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">UK</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">LHR</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(31,82,153,.1);color:#1f5299">Europe</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$9.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$11.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#1f5299">$13.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$11.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Germany</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">FRA</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(31,82,153,.1);color:#1f5299">Europe</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#1f5299">$12.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$11.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Austria</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">VIE</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(31,82,153,.1);color:#1f5299">Europe</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#1f5299">$12.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$11.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Switzerland</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">ZRH</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(31,82,153,.1);color:#1f5299">Europe</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$10.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#1f5299">$13.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$11.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Italy</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">FCO · MXP</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(31,82,153,.1);color:#1f5299">Europe</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$10.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#1f5299">$12.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$10.70</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── Turkey ── -->
+          <tr style="background:rgba(158,72,18,.08)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9e4812">Turkey</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Turkey</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">IST</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(158,72,18,.08);color:#9e4812">Turkey</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$7.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$8.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#9e4812">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$9.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── Southeast Asia ── -->
+          <tr style="background:rgba(10,110,136,.08)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a6e88">Southeast Asia</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Singapore</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">SIN</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(10,110,136,.08);color:#0a6e88">SE Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$6.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#0a6e88">$9.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.70</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Malaysia</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">KUL</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(10,110,136,.08);color:#0a6e88">SE Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$5.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#0a6e88">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Thailand</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">BKK · DMK</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(10,110,136,.08);color:#0a6e88">SE Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$6.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$7.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#0a6e88">$9.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$8.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── CIS / Central Asia ── -->
+          <tr style="background:rgba(90,46,150,.08)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a2e96">CIS / Central Asia</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Russia</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">SVO · VKO</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(90,46,150,.08);color:#5a2e96">CIS</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$9.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#5a2e96">$11.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Kazakhstan</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">ALA</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(90,46,150,.08);color:#5a2e96">CIS</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$9.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#5a2e96">$11.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Uzbekistan</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">TAS</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(90,46,150,.08);color:#5a2e96">CIS</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$8.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$9.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#5a2e96">$11.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$10.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── South Asia ── -->
+          <tr style="background:rgba(11,107,62,.07)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b6b3e">South Asia</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Sri Lanka</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">CMB</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(11,107,62,.08);color:#0b6b3e">South Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$4.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$6.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#0b6b3e">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$7.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Bangladesh</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">DAC</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(11,107,62,.08);color:#0b6b3e">South Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$4.80</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$6.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#0b6b3e">$7.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$7.30</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── East Asia ── -->
+          <tr style="background:rgba(142,32,106,.07)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8e206a">East Asia</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">China</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">PVG · PKX · KMG · TFU</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(142,32,106,.08);color:#8e206a">East Asia</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$7.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$9.20</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#8e206a">$11.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$10.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+          <!-- ── South Caucasus ── -->
+          <tr style="background:rgba(61,88,112,.07)"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3d5870">South Caucasus</td></tr>
+          <tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+            <td style="padding:9px 16px;font-weight:600;color:var(--n)">Azerbaijan</td>
+            <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">GYD</td>
+            <td style="padding:9px 16px"><span class="sec-tag2" style="background:rgba(61,88,112,.08);color:#3d5870">S. Caucasus</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$6.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$8.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:#3d5870">$9.50</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+            <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$9.00</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- NOTE + CTA -->
+    <div style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--sky);border:1px solid var(--sky2);border-radius:10px;padding:18px 22px">
+      <div>
+        <div style="font-size:.88rem;font-weight:700;color:var(--n);margin-bottom:4px">All rates all-inclusive · TRV to final destination</div>
+        <div style="font-size:.8rem;color:var(--t2)">Includes feeder shuttle + return ferry, MLE own-facility handling, onward belly, fuel and security surcharges. DG Class 3/6/9 rates include IATA DGR surcharge. Volume contracts and rate locks available on request.</div>
+      </div>
+      <button class="btn btn-n" style="white-space:nowrap" onclick="gd('book')">Request a quote →</button>
+    </div>
+  </div>
+  <footer><p>MLE Gateway Cargo · Operated by <strong style="color:rgba(210,230,248,.8)">Gorod Aviation</strong></p><p>info@gorod.agency</p></footer>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <aside class="dash-sb">
+      <div class="ds-header"><div class="ds-name">MLE Gateway Cargo</div><div class="ds-sub" id="dsSub">Dashboard</div></div>
+      <div class="ds-section-lbl">Overview</div>
+      <button class="dsb active" onclick="dp('overview')"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 4h7v7H2V4zm0 9h7v5H2v-5zM11 2h7v5h-7V2zm0 7h7v9h-7V9z"/></svg>Overview</button>
+      <button class="dsb" onclick="dp('avail')"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a1 1 0 00-2 0v7.268a2 2 0 000 3.464V16a1 1 0 102 0v-1.268a2 2 0 000-3.464V4z"/></svg>Space Availability</button>
+      <div class="ds-section-lbl">My Activity</div>
+      <button class="dsb" onclick="dp('book')"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zm-2.207 2.207L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>Request Space</button>
+      <button class="dsb" onclick="dp('requests')"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5z" clip-rule="evenodd"/></svg>My Requests</button>
+      <button class="dsb" onclick="dp('track')"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>Track</button>
+      <div class="ds-section-lbl">Account</div>
+      <button class="dsb" onclick="dp('register')"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>Register</button>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-header">
+        <div class="dh-title" id="dpTitle">Overview</div>
+        <div class="dh-user"><div id="dhUserLbl" style="font-size:.78rem;color:var(--t3)">Guest</div><div class="dh-av" id="dhAv">?</div></div>
+      </div>
+      <!-- Mobile tab bar -->
+      <div class="dash-mob-nav">
+        <button class="dmn-btn active" onclick="dp('overview');setMobTab(this)">Overview</button>
+        <button class="dmn-btn" onclick="dp('avail');setMobTab(this)">Availability</button>
+        <button class="dmn-btn" onclick="dp('book');setMobTab(this)">Request</button>
+        <button class="dmn-btn" onclick="dp('requests');setMobTab(this)">My Requests</button>
+        <button class="dmn-btn" onclick="dp('track');setMobTab(this)">Track</button>
+        <button class="dmn-btn" onclick="dp('register');setMobTab(this)">Register</button>
+      </div>
+      <div class="dash-content">
+
+        <!-- OVERVIEW -->
+        <div class="dp active" id="dp-overview">
+
+          <!-- KPI ROW -->
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px">
+            <div class="st" style="border-top:3px solid var(--n3)">
+              <div style="font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Weekly belly</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--n);line-height:1">2,642<span style="font-size:.9rem;font-weight:400;color:var(--t3)"> MT</span></div>
+              <div style="font-size:.68rem;color:var(--t3);margin-top:3px">63 routes · 31 destinations</div>
+            </div>
+            <div class="st" style="border-top:3px solid var(--grn)">
+              <div style="font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Available daily</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--grn);line-height:1">264<span style="font-size:.9rem;font-weight:400;color:var(--t3)"> MT</span></div>
+              <div style="font-size:.68rem;color:var(--grn);font-weight:600;margin-top:3px">1,849 MT / week (~70%)</div>
+            </div>
+            <div class="st" style="border-top:3px solid var(--gold)">
+              <div style="font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Shuttle today</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--n);line-height:1">16.5<span style="font-size:.9rem;font-weight:400;color:var(--t3)"> MT</span></div>
+              <div style="font-size:.68rem;color:var(--gold);font-weight:600;margin-top:3px">3 flights · 5.5 MT each</div>
+            </div>
+            <div class="st" style="border-top:3px solid var(--red)">
+              <div style="font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">Market rate surge</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--red);line-height:1">+80%<span style="font-size:.9rem;font-weight:400;color:var(--t3)"></span></div>
+              <div style="font-size:.68rem;color:var(--red);font-weight:600;margin-top:3px">India–EU · FAX Mar 2026</div>
+            </div>
+            <div class="st" style="border-top:3px solid var(--sky4)">
+              <div style="font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px">My requests</div>
+              <div style="font-family:'DM Serif Display',serif;font-size:2rem;color:var(--n);line-height:1" id="ov-reqs">0</div>
+              <div style="font-size:.68rem;color:var(--t3);margin-top:3px">this session</div>
+            </div>
+          </div>
+
+          <!-- MAIN GRID -->
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px">
+
+            <!-- LEFT: charts stacked -->
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="ch-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                  <div class="ch-title" style="margin-bottom:0">Available belly by sector (MT / week)</div>
+                  <span style="font-size:.65rem;font-weight:700;color:var(--grn);background:var(--grnb);padding:2px 8px;border-radius:3px">1,849 MT avail/wk</span>
+                </div>
+                <div class="ch-wrap" style="height:160px"><canvas id="chartSector"></canvas></div>
+              </div>
+              <div class="ch-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                  <div class="ch-title" style="margin-bottom:0">India–Europe spot rate trend ($/kg)</div>
+                  <span style="font-size:.65rem;font-weight:700;color:var(--red);background:var(--redb);padding:2px 8px;border-radius:3px">$4.37 today</span>
+                </div>
+                <div class="ch-wrap" style="height:130px"><canvas id="chartRate"></canvas></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: intel panels -->
+            <div style="display:flex;flex-direction:column;gap:14px">
+
+              <!-- Utilisation donut + numbers -->
+              <div class="ch-card">
+                <div class="ch-title">MLE capacity utilisation</div>
+                <div style="display:flex;align-items:center;gap:16px">
+                  <div style="position:relative;width:100px;height:100px;flex-shrink:0"><canvas id="chartUtil"></canvas>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                      <div style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--n);line-height:1">70%</div>
+                      <div style="font-size:.58rem;color:var(--t3);font-weight:600">free</div>
+                    </div>
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+                    <div style="display:flex;justify-content:space-between;font-size:.8rem">
+                      <span style="color:var(--t2)">Available</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--grn)">1,849 MT/wk</span>
+                    </div>
+                    <div style="height:5px;background:var(--sky);border-radius:3px;overflow:hidden"><div style="width:70%;height:100%;background:var(--grn);border-radius:3px"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:.8rem">
+                      <span style="color:var(--t2)">Booked</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--n2)">793 MT/wk</span>
+                    </div>
+                    <div style="height:5px;background:var(--sky);border-radius:3px;overflow:hidden"><div style="width:30%;height:100%;background:var(--n2);border-radius:3px"></div></div>
+                    <div style="display:flex;justify-content:space-between;font-size:.8rem">
+                      <span style="color:var(--t2)">Total</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--n)">2,642 MT/wk</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Market intel strip -->
+              <div class="card cps" style="background:linear-gradient(135deg,var(--n) 0%,var(--n2) 100%);border-color:var(--n)">
+                <div style="font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(180,210,238,.6);margin-bottom:10px">Market intelligence · Mar 21 2026</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+                    <span style="font-size:.78rem;color:rgba(210,230,248,.7)">India → Europe</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:#fbbf24">$4.37–6.00/kg</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+                    <span style="font-size:.78rem;color:rgba(210,230,248,.7)">India → Middle East</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:#fbbf24">$3.50–4.80/kg</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+                    <span style="font-size:.78rem;color:rgba(210,230,248,.7)">India → SE Asia</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:rgba(110,231,183,.9)">$3.80–5.20/kg</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 0">
+                    <span style="font-size:.78rem;color:rgba(210,230,248,.7)">India → US</span>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:#fbbf24">$6.00–8.00/kg</span>
+                  </div>
+                </div>
+                <div style="font-size:.6rem;color:rgba(180,210,238,.4);margin-top:8px">Source: Freightos FAX · TAC Index · Air Cargo News</div>
+              </div>
+
+              <!-- Today's shuttle snapshot -->
+              <div class="card cps">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <div style="font-size:.72rem;font-weight:700;color:var(--n)">Today's shuttle — TRV → MLE</div>
+                  <button onclick="gp('space')" style="font-size:.65rem;font-weight:600;color:var(--n2);background:none;border:none;cursor:pointer;text-decoration:underline">View all →</button>
+                </div>
+                <div id="ovShuttle"></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: top routes + reminders + requests -->
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+            <!-- top available routes -->
+            <div class="card cps">
+              <div style="font-size:.72rem;font-weight:700;color:var(--n);margin-bottom:10px;display:flex;justify-content:space-between"><span>Top available routes</span><button onclick="dp('avail')" style="font-size:.65rem;color:var(--n2);background:none;border:none;cursor:pointer;font-weight:600;text-decoration:underline">All →</button></div>
+              <div id="ovTopRoutes"></div>
+            </div>
+            <!-- reminders -->
+            <div class="card cps">
+              <div style="font-size:.72rem;font-weight:700;color:var(--n);margin-bottom:10px">Reminders & alerts</div>
+              <div id="reminders"></div>
+            </div>
+            <!-- recent requests -->
+            <div class="card cps">
+              <div style="font-size:.72rem;font-weight:700;color:var(--n);margin-bottom:10px;display:flex;justify-content:space-between"><span>My requests</span><button onclick="dp('requests')" style="font-size:.65rem;color:var(--n2);background:none;border:none;cursor:pointer;font-weight:600;text-decoration:underline">All →</button></div>
+              <div id="ovReqs" style="font-size:.8rem;color:var(--t3)">No requests yet. <a href="#" onclick="dp('book')" style="color:var(--n2);font-weight:600">Request space →</a></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- AVAIL -->
+        <div class="dp" id="dp-avail">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+            <div class="chips" id="dashChips" style="flex:1"></div>
+            <select class="fs" id="dCountry" style="width:auto;font-size:.77rem;padding:5px 10px" onchange="renderDash()"><option value="">All countries</option></select>
+            <div class="toggle-wrap">
+              <button class="tgl active" onclick="setDashAc('all',this)">All</button>
+              <button class="tgl" onclick="setDashAc('wide',this)">Wide</button>
+              <button class="tgl" onclick="setDashAc('narrow',this)">Narrow</button>
+            </div>
+            <input class="fi" id="dSearch" placeholder="Search…" style="max-width:160px;font-size:.77rem;padding:6px 10px" oninput="renderDash()">
+          </div>
+          <div class="avail-board">
+            <div class="ab-hdr">
+              <span class="ab-title">All routes · belly availability (MT)</span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <div class="toggle-wrap" id="dashViewToggle">
+                  <button class="tgl active" onclick="setDashView('weekly',this)">Weekly</button>
+                  <button class="tgl" onclick="setDashView('daily',this)">Daily</button>
+                </div>
+                <a href="https://www.flightradar24.com/data/airports/mle" target="_blank" style="font-size:.7rem;font-weight:600;color:var(--n2);text-decoration:none">FlightRadar24 ↗</a>
+              </div>
+            </div>
+            <div id="dashAvailRows"></div>
+          </div>
+        </div>
+
+        <!-- BOOK -->
+        <div class="dp" id="dp-book">
+          <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start">
+            <div class="card cp">
+              <div style="font-size:.92rem;font-weight:700;color:var(--n);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bdr)">New space request</div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Company</label><input class="fi" id="bCo" placeholder="Company name"></div>
+                <div class="fg"><label class="fl">Email</label><input class="fi" id="bEmail" type="email" placeholder="your@email.com"></div>
+              </div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Phone</label><input class="fi" id="bPhone" placeholder="+91 98XXXXXXXX"></div>
+                <div class="fg"><label class="fl">Shipper type</label><select class="fs" id="bType"><option>Exporter</option><option>Importer</option><option>Freight forwarder</option><option>Shipping agent</option></select></div>
+              </div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Origin</label><div class="fi" style="background:var(--sky2);color:var(--n2);font-weight:600;cursor:default;display:flex;align-items:center;gap:7px"><span style="font-size:.88rem">✈</span>TRV — Thiruvananthapuram Int'l Airport</div><input type="hidden" id="bOrigin" value="TRV — Thiruvananthapuram"></div>
+                <div class="fg"><label class="fl">Destination</label><select class="fs" id="bDest" onchange="updBC()"><option value="DXB">DXB — Dubai, UAE</option><option value="DOH">DOH — Doha, Qatar</option><option value="AUH">AUH — Abu Dhabi, UAE</option><option value="SHJ">SHJ — Sharjah, UAE</option><option value="JED">JED — Jeddah, Saudi Arabia</option><option value="RUH">RUH — Riyadh, Saudi Arabia</option><option value="LHR">LHR — London, UK</option><option value="FRA">FRA — Frankfurt, Germany</option><option value="VIE">VIE — Vienna, Austria</option><option value="ZRH">ZRH — Zurich, Switzerland</option><option value="FCO">FCO — Rome, Italy</option><option value="MXP">MXP — Milan, Italy</option><option value="SIN">SIN — Singapore</option><option value="KUL">KUL — Kuala Lumpur</option><option value="BKK">BKK — Bangkok</option><option value="DMK">DMK — Bangkok (DMK)</option><option value="SVO">SVO — Moscow (SVO)</option><option value="VKO">VKO — Moscow (VKO)</option><option value="ALA">ALA — Almaty, Kazakhstan</option><option value="IST">IST — Istanbul, Turkey</option><option value="CMB">CMB — Colombo, Sri Lanka</option><option value="DAC">DAC — Dhaka, Bangladesh</option><option value="PVG">PVG — Shanghai, China</option><option value="PKX">PKX — Beijing, China</option><option value="GYD">GYD — Baku, Azerbaijan</option></select></div>
+              </div>
+              <div class="fg"><label class="fl">Commodity</label><select class="fs" id="bComm" onchange="updBC()"><option value="general">General cargo</option><option value="seafood">Seafood / Marine</option><option value="pharma">Pharmaceuticals (cold chain)</option><option value="electronics">Electronics & components</option><option value="perishable">Fruits & Vegetables</option><option value="gems">Gems & Jewellery</option><option value="spices">Spices & Coffee</option></select></div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Weight (kg)</label><input class="fi" type="number" id="bWt" value="500" oninput="updBC()"></div>
+                <div class="fg"><label class="fl">Volume (m³)</label><input class="fi" type="number" id="bVol" value="2" step=".1" oninput="updBC()"></div>
+              </div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="bDate"></div>
+                <div class="fg"><label class="fl">Service tier</label><select class="fs" id="bSvc" onchange="updBC()"><option>Economy — 3–5 day connection</option><option>Priority — next available 1–2 days</option><option>Premium — guaranteed next departure</option><option>DG Economy — IATA DGR Class 3/6/9</option></select></div>
+              </div>
+              <div class="fg"><label class="fl">Special handling</label><select class="fs" id="bSpec"><option>None</option><option>Cold chain / Reefer ULD</option><option>Bonded warehouse at TRV</option><option>Bonded warehouse at MLE</option><option>Customs clearance required</option><option>Door-to-door trucking (TRV area)</option><option>High value / Secure handling</option></select></div>
+              <div class="fg"><label class="fl">Notes</label><input class="fi" id="bNotes" placeholder="HACCP · CITES · special instructions…"></div>
+              <div style="height:1px;background:var(--bdr);margin:12px 0"></div>
+              <div id="bCostBox" class="cost-prev"><div class="cp-lbl">Cost estimate</div><div id="bCostBody" style="font-size:.8rem;color:var(--t3)">Fill form to see estimate</div></div>
+              <p style="font-size:.69rem;color:var(--t3);margin-bottom:11px;line-height:1.5">A tracking ID is generated on submission and sent to your email and info@gorod.agency. We respond within 2 business hours.</p>
+              <button class="btn btn-n" style="width:100%;justify-content:center;padding:12px;font-size:.88rem" onclick="submitReq()">Submit request</button>
+              <div class="book-confirm" id="bookConfirm">
+                <div class="bc-id" id="bookConfirmId"></div>
+                <div class="bc-note">Submitted · Email sent · Track in My Requests</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <div class="card cps">
+                <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:8px">Today's space</div>
+                <div id="bookSpaceSnap"></div>
+              </div>
+              <div class="card cps">
+                <div style="font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:8px">Recent activity</div>
+                <div id="fomoFeed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REQUESTS -->
+        <div class="dp" id="dp-requests">
+          <div class="card" style="overflow:hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--bdr);background:var(--bg)">
+              <div style="font-size:.82rem;font-weight:700;color:var(--n)">My requests</div>
+              <div style="display:flex;gap:5px" id="reqFilterRow">
+                <button class="chip active btn-xs" onclick="filterReqs('all',this)">All</button>
+                <button class="chip btn-xs" onclick="filterReqs('Pending',this)">Pending</button>
+                <button class="chip btn-xs" onclick="filterReqs('In Process',this)">In Process</button>
+                <button class="chip btn-xs" onclick="filterReqs('Confirmed',this)">Confirmed</button>
+                <button class="chip btn-xs" onclick="filterReqs('Reverted',this)">Reverted</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="req-tbl"><thead><tr><th>Request ID</th><th>Company</th><th>Route</th><th>Commodity</th><th>MT</th><th>Date</th><th>Status</th><th>Est. cost</th><th></th></tr></thead>
+              <tbody id="reqBody"></tbody></table>
+            </div>
+            <div id="reqEmpty" style="text-align:center;padding:48px;color:var(--t3)">
+              <div style="font-size:1.5rem;margin-bottom:8px">📋</div>
+              <div style="font-size:.88rem;font-weight:600;color:var(--t2);margin-bottom:8px">No requests yet</div>
+              <button class="btn btn-n btn-sm" onclick="dp('book')">Make a request</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRACK -->
+        <div class="dp" id="dp-track">
+          <div class="card cp" style="max-width:560px;margin-bottom:14px">
+            <div style="font-size:.88rem;font-weight:700;color:var(--n);margin-bottom:12px">Track shipment</div>
+            <div style="display:flex;gap:8px">
+              <input class="fi" id="trackQ" placeholder="Tracking ID e.g. MLG-2026-001 or email" style="flex:1">
+              <button class="btn btn-n btn-sm" onclick="doTrack()">Track</button>
+            </div>
+            <div id="trackOut" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="dp" id="dp-register">
+          <div style="display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start">
+            <div class="card cp">
+              <div style="font-size:.92rem;font-weight:700;color:var(--n);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--bdr)">Create account</div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">First name</label><input class="fi" id="rFN" placeholder="First name"></div>
+                <div class="fg"><label class="fl">Last name</label><input class="fi" id="rLN" placeholder="Last name"></div>
+              </div>
+              <div class="fg"><label class="fl">Company</label><input class="fi" id="rCo" placeholder="Company name"></div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Email</label><input class="fi" id="rEmail" type="email" placeholder="work@company.com"></div>
+                <div class="fg"><label class="fl">Phone</label><input class="fi" id="rPhone" placeholder="+91 / +960…"></div>
+              </div>
+              <div class="form-row">
+                <div class="fg"><label class="fl">Account type</label><select class="fs" id="rType"><option>Freight forwarder</option><option>Exporter</option><option>Importer</option><option>Shipping agent</option></select></div>
+                <div class="fg"><label class="fl">Country</label><select class="fs" id="rCountry"><option>India</option><option>Maldives</option><option>UAE</option><option>UK</option><option>Germany</option><option>Singapore</option><option>Other</option></select></div>
+              </div>
+              <button class="btn btn-n" style="width:100%;justify-content:center;padding:11px;margin-top:4px" onclick="doRegister()">Create account →</button>
+              <div class="reg-done" id="regDone"></div>
+            </div>
+            <div class="card cps">
+              <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:10px">Account benefits</div>
+              <ul style="list-style:none;font-size:.8rem;color:var(--t2);display:flex;flex-direction:column;gap:7px">
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Priority space allocation</li>
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Real-time tracking dashboard</li>
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Rate lock agreements</li>
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Bonded warehouse pre-clearance</li>
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Dedicated operations contact</li>
+                <li style="display:flex;gap:7px"><b style="color:var(--n2)">—</b>Monthly tonnage reports</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span>✓</span><span id="toastMsg"></span></div>
+
+<script>
+// ═══════════════ DATA — direct from CSV (MT)
+// belly=2,642 MT/week | avail=1,849 MT/week | daily_avail=264 MT/day
+const ROUTES = [
+  {iata:"VIE",city:"Vienna",country:"Austria",airport:"Vienna International Airport",airline:"Austrian Airlines",fn:"OS21",ac:"772",wide:true,freq:6,belly_mt:126.0,avail_mt:88.2,daily_belly:18.0,daily_avail:12.6,per_flt:14.7,sector:"Europe"},
+  {iata:"GYD",city:"Baku",country:"Azerbaijan",airport:"Baku Heydar Aliyev International Airport",airline:"Azerbaijan Airlines",fn:"J2301",ac:"788",wide:true,freq:4,belly_mt:64.0,avail_mt:44.8,daily_belly:9.1,daily_avail:6.4,per_flt:11.2,sector:"South Caucasus"},
+  {iata:"BAH",city:"Bahrain",country:"Bahrain",airport:"Bahrain International Airport",airline:"Gulf Air",fn:"GF144",ac:"32Q",wide:false,freq:4,belly_mt:12.0,avail_mt:8.4,daily_belly:1.7,daily_avail:1.2,per_flt:2.1,sector:"Middle East"},
+  {iata:"BAH",city:"Bahrain",country:"Bahrain",airport:"Bahrain International Airport",airline:"Gulf Air",fn:"GF146",ac:"32Q",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"Middle East"},
+  {iata:"DAC",city:"Dhaka",country:"Bangladesh",airport:"Dhaka Shahjalal International Airport",airline:"US-Bangla Airlines",fn:"BS337",ac:"738, B738",wide:false,freq:3,belly_mt:9.0,avail_mt:6.3,daily_belly:1.3,daily_avail:0.9,per_flt:2.1,sector:"South Asia"},
+  {iata:"DAC",city:"Dhaka",country:"Bangladesh",airport:"Dhaka Shahjalal International Airport",airline:"Maldivian",fn:"Q2503",ac:"320",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"South Asia"},
+  {iata:"PKX",city:"Beijing",country:"China",airport:"Beijing Daxing International Airport",airline:"Capital Airlines",fn:"JD455",ac:"333",wide:true,freq:2,belly_mt:36.0,avail_mt:25.2,daily_belly:5.1,daily_avail:3.6,per_flt:12.6,sector:"East Asia"},
+  {iata:"TFU",city:"Chengdu",country:"China",airport:"Chengdu Tianfu International Airport",airline:"Sichuan Airlines",fn:"3U3923",ac:"320",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"East Asia"},
+  {iata:"KMG",city:"Kunming",country:"China",airport:"Kunming Changshui International Airport",airline:"China Eastern Airlines",fn:"MU9655",ac:"737",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"East Asia"},
+  {iata:"PVG",city:"Shanghai",country:"China",airport:"Shanghai Pudong International Airport",airline:"China Eastern Airlines",fn:"MU235",ac:"A332, 332",wide:true,freq:3,belly_mt:51.0,avail_mt:35.7,daily_belly:7.3,daily_avail:5.1,per_flt:11.9,sector:"East Asia"},
+  {iata:"FRA",city:"Frankfurt",country:"Germany",airport:"Frankfurt Airport",airline:"Discover Airlines",fn:"4Y154",ac:"333",wide:true,freq:2,belly_mt:36.0,avail_mt:25.2,daily_belly:5.1,daily_avail:3.6,per_flt:12.6,sector:"Europe"},
+  {iata:"FRA",city:"Frankfurt",country:"Germany",airport:"Frankfurt Airport",airline:"Condor",fn:"DE2320",ac:"339",wide:true,freq:5,belly_mt:100.0,avail_mt:70.0,daily_belly:14.3,daily_avail:10.0,per_flt:14.0,sector:"Europe"},
+  {iata:"MXP",city:"Milan",country:"Italy",airport:"Milan Malpensa Airport",airline:"Neos",fn:"NO110",ac:"787",wide:true,freq:1,belly_mt:16.0,avail_mt:11.2,daily_belly:2.3,daily_avail:1.6,per_flt:11.2,sector:"Europe"},
+  {iata:"MXP",city:"Milan",country:"Italy",airport:"Milan Malpensa Airport",airline:"Neos",fn:"NO510",ac:"787",wide:true,freq:1,belly_mt:16.0,avail_mt:11.2,daily_belly:2.3,daily_avail:1.6,per_flt:11.2,sector:"Europe"},
+  {iata:"FCO",city:"Rome",country:"Italy",airport:"Rome Leonardo da Vinci Fiumicino Airport",airline:"ITA Airways",fn:"AZ776",ac:"339",wide:true,freq:3,belly_mt:60.0,avail_mt:42.0,daily_belly:8.6,daily_avail:6.0,per_flt:14.0,sector:"Europe"},
+  {iata:"FCO",city:"Rome",country:"Italy",airport:"Rome Leonardo da Vinci Fiumicino Airport",airline:"Neos",fn:"NO610",ac:"787",wide:true,freq:1,belly_mt:16.0,avail_mt:11.2,daily_belly:2.3,daily_avail:1.6,per_flt:11.2,sector:"Europe"},
+  {iata:"ALA",city:"Almaty",country:"Kazakhstan",airport:"Almaty International Airport",airline:"Air Astana",fn:"KC585",ac:"763, 32Q",wide:true,freq:7,belly_mt:56.0,avail_mt:39.2,daily_belly:8.0,daily_avail:5.6,per_flt:5.6,sector:"CIS / Central Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"AirAsia",fn:"AK72",ac:"320",wide:false,freq:7,belly_mt:21.0,avail_mt:14.7,daily_belly:3.0,daily_avail:2.1,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"AirAsia",fn:"AK74",ac:"A20N, 32N, 320",wide:false,freq:7,belly_mt:21.0,avail_mt:14.7,daily_belly:3.0,daily_avail:2.1,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"Malaysia Airlines",fn:"MH485",ac:"B38M, 7M8",wide:false,freq:7,belly_mt:21.0,avail_mt:14.7,daily_belly:3.0,daily_avail:2.1,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"Malaysia Airlines",fn:"MH487",ac:"7M8",wide:false,freq:5,belly_mt:15.0,avail_mt:10.5,daily_belly:2.1,daily_avail:1.5,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"Batik Air Malaysia",fn:"OD293",ac:"738, B738",wide:false,freq:5,belly_mt:15.0,avail_mt:10.5,daily_belly:2.1,daily_avail:1.5,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"KUL",city:"Kuala Lumpur",country:"Malaysia",airport:"Kuala Lumpur International Airport",airline:"Batik Air Malaysia",fn:"OD295",ac:"738",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"DOH",city:"Doha",country:"Qatar",airport:"Doha Hamad International Airport",airline:"Qatar Airways",fn:"QR670",ac:"320",wide:false,freq:4,belly_mt:12.0,avail_mt:8.4,daily_belly:1.7,daily_avail:1.2,per_flt:2.1,sector:"Middle East"},
+  {iata:"DOH",city:"Doha",country:"Qatar",airport:"Doha Hamad International Airport",airline:"Qatar Airways",fn:"QR674",ac:"77W, 777",wide:true,freq:5,belly_mt:105.0,avail_mt:73.5,daily_belly:15.0,daily_avail:10.5,per_flt:14.7,sector:"Middle East"},
+  {iata:"DOH",city:"Doha",country:"Qatar",airport:"Doha Hamad International Airport",airline:"Qatar Airways",fn:"QR676",ac:"77W",wide:true,freq:4,belly_mt:84.0,avail_mt:58.8,daily_belly:12.0,daily_avail:8.4,per_flt:14.7,sector:"Middle East"},
+  {iata:"SVO",city:"Moscow",country:"Russia",airport:"Moscow Sheremetyevo International Airport",airline:"Aeroflot",fn:"SU320",ac:"77W",wide:true,freq:5,belly_mt:105.0,avail_mt:73.5,daily_belly:15.0,daily_avail:10.5,per_flt:14.7,sector:"CIS / Central Asia"},
+  {iata:"SVO",city:"Moscow",country:"Russia",airport:"Moscow Sheremetyevo International Airport",airline:"Aeroflot",fn:"SU324",ac:"77W",wide:true,freq:2,belly_mt:42.0,avail_mt:29.4,daily_belly:6.0,daily_avail:4.2,per_flt:14.7,sector:"CIS / Central Asia"},
+  {iata:"SVO",city:"Moscow",country:"Russia",airport:"Moscow Sheremetyevo International Airport",airline:"Aeroflot",fn:"SU572",ac:"77W",wide:true,freq:4,belly_mt:84.0,avail_mt:58.8,daily_belly:12.0,daily_avail:8.4,per_flt:14.7,sector:"CIS / Central Asia"},
+  {iata:"VKO",city:"Moscow",country:"Russia",airport:"Moscow Vnukovo International Airport",airline:"Safari Express Cargo",fn:"ZF111",ac:"75W, 752",wide:true,freq:4,belly_mt:48.0,avail_mt:33.6,daily_belly:6.9,daily_avail:4.8,per_flt:8.4,sector:"CIS / Central Asia"},
+  {iata:"JED",city:"Jeddah",country:"Saudi Arabia",airport:"Jeddah King Abdulaziz International Airport",airline:"Saudia",fn:"SV838",ac:"789",wide:true,freq:2,belly_mt:34.0,avail_mt:23.8,daily_belly:4.9,daily_avail:3.4,per_flt:11.9,sector:"Middle East"},
+  {iata:"JED",city:"Jeddah",country:"Saudi Arabia",airport:"Jeddah King Abdulaziz International Airport",airline:"Saudia",fn:"SV3628",ac:"789",wide:true,freq:1,belly_mt:17.0,avail_mt:11.9,daily_belly:2.4,daily_avail:1.7,per_flt:11.9,sector:"Middle East"},
+  {iata:"JED",city:"Jeddah",country:"Saudi Arabia",airport:"Jeddah King Abdulaziz International Airport",airline:"Saudia",fn:"SV3630",ac:"787",wide:true,freq:1,belly_mt:16.0,avail_mt:11.2,daily_belly:2.3,daily_avail:1.6,per_flt:11.2,sector:"Middle East"},
+  {iata:"RSI",city:"Red Sea Project",country:"Saudi Arabia",airport:"Red Sea International Airport",airline:"beOnd",fn:"B481",ac:"321, 319",wide:false,freq:2,belly_mt:8.0,avail_mt:5.6,daily_belly:1.1,daily_avail:0.8,per_flt:2.8,sector:"Middle East"},
+  {iata:"RUH",city:"Riyadh",country:"Saudi Arabia",airport:"Riyadh King Khalid International Airport",airline:"beOnd",fn:"B4301",ac:"319, 321",wide:false,freq:3,belly_mt:12.0,avail_mt:8.4,daily_belly:1.7,daily_avail:1.2,per_flt:2.8,sector:"Middle East"},
+  {iata:"SIN",city:"Singapore",country:"Singapore",airport:"Singapore Changi Airport",airline:"Singapore Airlines",fn:"SQ432",ac:"A359, 359",wide:true,freq:4,belly_mt:88.0,avail_mt:61.6,daily_belly:12.6,daily_avail:8.8,per_flt:15.4,sector:"Southeast Asia"},
+  {iata:"SIN",city:"Singapore",country:"Singapore",airport:"Singapore Changi Airport",airline:"Singapore Airlines",fn:"SQ438",ac:"359",wide:true,freq:4,belly_mt:88.0,avail_mt:61.6,daily_belly:12.6,daily_avail:8.8,per_flt:15.4,sector:"Southeast Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"FitsAir",fn:"8D921",ac:"A320, 320",wide:false,freq:7,belly_mt:21.0,avail_mt:14.7,daily_belly:3.0,daily_avail:2.1,per_flt:2.1,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"FitsAir",fn:"8D923",ac:"320",wide:false,freq:3,belly_mt:9.0,avail_mt:6.3,daily_belly:1.3,daily_avail:0.9,per_flt:2.1,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"Gulf Air",fn:"GF145",ac:"32Q",wide:false,freq:4,belly_mt:12.0,avail_mt:8.4,daily_belly:1.7,daily_avail:1.2,per_flt:2.1,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"Gulf Air",fn:"GF147",ac:"32Q",wide:false,freq:1,belly_mt:3.0,avail_mt:2.1,daily_belly:0.4,daily_avail:0.3,per_flt:2.1,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"SriLankan Airlines",fn:"UL101",ac:"333, A333",wide:true,freq:8,belly_mt:144.0,avail_mt:100.8,daily_belly:20.6,daily_avail:14.4,per_flt:12.6,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"SriLankan Airlines",fn:"UL103",ac:"333, 320, 32A",wide:true,freq:8,belly_mt:72.0,avail_mt:50.4,daily_belly:10.3,daily_avail:7.2,per_flt:6.3,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"SriLankan Airlines",fn:"UL115",ac:"A320, 320, 332, 32A, 333",wide:true,freq:8,belly_mt:80.0,avail_mt:56.0,daily_belly:11.4,daily_avail:8.0,per_flt:7.0,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"flydubai",fn:"FZ1026",ac:"7M8",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"South Asia"},
+  {iata:"CMB",city:"Colombo",country:"Sri Lanka",airport:"Colombo Bandaranaike International Airport",airline:"Chongqing Airlines",fn:"OQ2393",ac:"32N",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"South Asia"},
+  {iata:"ZRH",city:"Zurich",country:"Switzerland",airport:"Zurich Airport",airline:"Edelweiss",fn:"WK66",ac:"343",wide:true,freq:4,belly_mt:56.0,avail_mt:39.2,daily_belly:8.0,daily_avail:5.6,per_flt:9.8,sector:"Europe"},
+  {iata:"DMK",city:"Bangkok",country:"Thailand",airport:"Bangkok Don Mueang International Airport",airline:"Thai AirAsia",fn:"FD175",ac:"A320, 320",wide:false,freq:4,belly_mt:12.0,avail_mt:8.4,daily_belly:1.7,daily_avail:1.2,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"BKK",city:"Bangkok",country:"Thailand",airport:"Bangkok Suvarnabhumi Airport",airline:"Bangkok Airways",fn:"PG711",ac:"319, A319",wide:false,freq:5,belly_mt:15.0,avail_mt:10.5,daily_belly:2.1,daily_avail:1.5,per_flt:2.1,sector:"Southeast Asia"},
+  {iata:"IST",city:"Istanbul",country:"Turkey",airport:"Istanbul Airport",airline:"Turkish Airlines",fn:"TK734",ac:"333",wide:true,freq:5,belly_mt:90.0,avail_mt:63.0,daily_belly:12.9,daily_avail:9.0,per_flt:12.6,sector:"Turkey"},
+  {iata:"IST",city:"Istanbul",country:"Turkey",airport:"Istanbul Airport",airline:"Turkish Airlines",fn:"TK740",ac:"359, 789",wide:true,freq:3,belly_mt:60.0,avail_mt:42.0,daily_belly:8.6,daily_avail:6.0,per_flt:14.0,sector:"Turkey"},
+  {iata:"AUH",city:"Abu Dhabi",country:"UAE",airport:"Abu Dhabi Zayed International Airport",airline:"Etihad Airways",fn:"EY376",ac:"781, 32Q",wide:true,freq:6,belly_mt:60.0,avail_mt:42.0,daily_belly:8.6,daily_avail:6.0,per_flt:7.0,sector:"Middle East"},
+  {iata:"AUH",city:"Abu Dhabi",country:"UAE",airport:"Abu Dhabi Zayed International Airport",airline:"Etihad Airways",fn:"EY378",ac:"32Q",wide:false,freq:7,belly_mt:21.0,avail_mt:14.7,daily_belly:3.0,daily_avail:2.1,per_flt:2.1,sector:"Middle East"},
+  {iata:"DXB",city:"Dubai",country:"UAE",airport:"Dubai International Airport",airline:"Emirates",fn:"EK656",ac:"77W",wide:true,freq:4,belly_mt:84.0,avail_mt:58.8,daily_belly:12.0,daily_avail:8.4,per_flt:14.7,sector:"Middle East"},
+  {iata:"DXB",city:"Dubai",country:"UAE",airport:"Dubai International Airport",airline:"Emirates",fn:"EK658",ac:"77W",wide:true,freq:8,belly_mt:168.0,avail_mt:117.6,daily_belly:24.0,daily_avail:16.8,per_flt:14.7,sector:"Middle East"},
+  {iata:"DXB",city:"Dubai",country:"UAE",airport:"Dubai International Airport",airline:"flydubai",fn:"FZ1025",ac:"7M8",wide:false,freq:3,belly_mt:9.0,avail_mt:6.3,daily_belly:1.3,daily_avail:0.9,per_flt:2.1,sector:"Middle East"},
+  {iata:"DWC",city:"Dubai",country:"UAE",airport:"Dubai World Central International Airport",airline:"beOnd",fn:"B473",ac:"319",wide:false,freq:2,belly_mt:6.0,avail_mt:4.2,daily_belly:0.9,daily_avail:0.6,per_flt:2.1,sector:"Middle East"},
+  {iata:"DWC",city:"Dubai",country:"UAE",airport:"Dubai World Central International Airport",airline:"beOnd",fn:"B491",ac:"319",wide:false,freq:1,belly_mt:3.0,avail_mt:2.1,daily_belly:0.4,daily_avail:0.3,per_flt:2.1,sector:"Middle East"},
+  {iata:"SHJ",city:"Sharjah",country:"UAE",airport:"Sharjah International Airport",airline:"Air Arabia",fn:"G991",ac:"320",wide:false,freq:3,belly_mt:9.0,avail_mt:6.3,daily_belly:1.3,daily_avail:0.9,per_flt:2.1,sector:"Middle East"},
+  {iata:"SHJ",city:"Sharjah",country:"UAE",airport:"Sharjah International Airport",airline:"Air Arabia",fn:"G993",ac:"320",wide:false,freq:3,belly_mt:9.0,avail_mt:6.3,daily_belly:1.3,daily_avail:0.9,per_flt:2.1,sector:"Middle East"},
+  {iata:"LHR",city:"London",country:"UK",airport:"London Heathrow Airport",airline:"British Airways",fn:"BA61",ac:"77W",wide:true,freq:4,belly_mt:84.0,avail_mt:58.8,daily_belly:12.0,daily_avail:8.4,per_flt:14.7,sector:"Europe"},
+  {iata:"LHR",city:"London",country:"UK",airport:"London Heathrow Airport",airline:"Virgin Atlantic",fn:"VS384",ac:"789",wide:true,freq:8,belly_mt:136.0,avail_mt:95.2,daily_belly:19.4,daily_avail:13.6,per_flt:11.9,sector:"Europe"},
+  {iata:"TAS",city:"Tashkent",country:"Uzbekistan",airport:"Tashkent International Airport",airline:"My Freighter",fn:"C6531",ac:"32Q",wide:false,freq:1,belly_mt:3.0,avail_mt:2.1,daily_belly:0.4,daily_avail:0.3,per_flt:2.1,sector:"CIS / Central Asia"}
+];
+
+// ═══ RATES — all-in TRV→MLE→destination ═══
+// Cost basis: TRV→MLE feeder + return empty ferry = ~$3.00/kg
+// + MLE transshipment/handling + onward belly freight + surcharges
+// Tier multipliers: Priority +25%, Premium +45%, DG flat surcharge $2.50/kg
+const RATES = {
+  'Middle East': {eco:5.80,pri:7.20,prm:8.50,dg:8.30,market:4.50,trend:'↑ +98%',tc:'#aa1a1a'},
+  'Europe':      {eco:8.50,pri:10.50,prm:12.50,dg:11.00,market:4.37,trend:'↑ +80%',tc:'#aa1a1a'},
+  'Southeast Asia':{eco:6.20,pri:7.80,prm:9.20,dg:8.70,market:2.80,trend:'→ +5%',tc:'#0b6b3e'},
+  'CIS / Central Asia':{eco:8.00,pri:9.80,prm:11.50,dg:10.50,market:3.60,trend:'↑ +22%',tc:'#b85510'},
+  'Turkey':      {eco:7.00,pri:8.80,prm:10.50,dg:9.50,market:3.10,trend:'↑ +35%',tc:'#b85510'},
+  'East Asia':   {eco:7.50,pri:9.20,prm:11.00,dg:10.00,market:3.20,trend:'→ +8%',tc:'#0b6b3e'},
+  'South Asia':  {eco:4.80,pri:6.00,prm:7.20,dg:7.30,market:1.80,trend:'→ stable',tc:'#0b6b3e'},
+  'South Caucasus':{eco:6.50,pri:8.00,prm:9.50,dg:9.00,market:2.90,trend:'→ +6%',tc:'#0b6b3e'},
+};
+
+const SC = {'Middle East':'#b5700a','Europe':'#1f5299','South Asia':'#0b6b3e','CIS / Central Asia':'#5a2e96','Southeast Asia':'#0a6e88','Turkey':'#9e4812','East Asia':'#8e206a','South Caucasus':'#3d5870'};
+const SB = {'Middle East':'rgba(181,112,10,.1)','Europe':'rgba(31,82,153,.1)','South Asia':'rgba(11,107,62,.08)','CIS / Central Asia':'rgba(90,46,150,.08)','Southeast Asia':'rgba(10,110,136,.08)','Turkey':'rgba(158,72,18,.08)','East Asia':'rgba(142,32,106,.08)','South Caucasus':'rgba(61,88,112,.08)'};
+
+const SCHED = [
+  {d:'MON',f1:{t:'05:30→06:55',free:0.7},f2:{t:'11:00→12:25',free:2.1},f3:{t:'16:30→17:55',free:3.2},conn:['EK658','QR674','EY376']},
+  {d:'TUE',f1:{t:'05:30→06:55',free:1.1},f2:{t:'11:00→12:25',free:2.8},f3:{t:'16:30→17:55',free:3.5},conn:['QR676','EY378','SQ432']},
+  {d:'WED',f1:{t:'05:30→06:55',free:0.4},f2:{t:'11:00→12:25',free:1.9},f3:{t:'16:30→17:55',free:2.6},conn:['EK658','BA61','SU320']},
+  {d:'THU',f1:{t:'05:30→06:55',free:1.4},f2:{t:'11:00→12:25',free:3.0},f3:{t:'16:30→17:55',free:3.8},conn:['QR674','VS384','DE2320']},
+  {d:'FRI',f1:{t:'05:30→06:55',free:0.8},f2:{t:'11:00→12:25',free:2.2},f3:{t:'16:30→17:55',free:3.1},conn:['SU320','TK740','MH485']},
+  {d:'SAT',f1:{t:'05:30→06:55',free:1.6},f2:{t:'11:00→12:25',free:3.1},f3:{t:'16:30→17:55',free:4.0},conn:['EY376','SQ438','TK734']},
+  {d:'SUN',f1:{t:'05:30→06:55',free:1.2},f2:{t:'11:00→12:25',free:2.5},f3:{t:'16:30→17:55',free:3.3},conn:['VS384','UL101','OS21']},
+];
+
+const FOMO = [
+  {co:'Kerala Seafood Exports Pvt',dest:'DXB',mt:'0.82',ago:'9m ago'},
+  {co:'Malabar Spice House',dest:'LHR',mt:'0.45',ago:'28m ago'},
+  {co:'TechParts India Ltd',dest:'SIN',mt:'1.20',ago:'54m ago'},
+  {co:'Pharma Cargo KL',dest:'FRA',mt:'0.34',ago:'2h ago'},
+  {co:'Fresh Farms Kollam',dest:'AUH',mt:'0.91',ago:'3h ago'},
+];
+
+let bookings=[],bCounter=1,spaceView='daily',spaceSector='all',spaceAc='all',spaceSort='avail_mt',dashSector='all',dashAc='all',dashView='weekly',reqFilter='all',chartsOk=false,currentUser=null;
+
+// ═══ NAV ═══
+function gp(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const m={home:0,space:1,shuttle:2,services:3,rates:4,dashboard:5};
+  if(m[id]!==undefined)document.querySelectorAll('.nl')[m[id]].classList.add('active');
+  if(id==='space'){initSpaceChips();fillCountry('spCountry');renderShuttleBoard();renderSectorSummary();renderSpaceRoutes();}
+  if(id==='shuttle')renderSched();
+  if(id==='services')renderServices();
+  if(id==='rates')renderRateCards();
+  if(id==='dashboard')dp('overview');
+  window.scrollTo(0,0);
+}
+function gd(p){gp('dashboard');setTimeout(()=>dp(p),30);}
+function dp(id){
+  document.querySelectorAll('.dp').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.dsb').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('dp-'+id);if(el)el.classList.add('active');
+  const lbl={overview:'Overview',avail:'Space Availability',book:'Request Space',requests:'My Requests',track:'Track',register:'Register'};
+  document.getElementById('dpTitle').textContent=lbl[id]||id;
+  document.querySelectorAll('.dsb').forEach(b=>{if(b.textContent.trim()===lbl[id])b.classList.add('active');});
+  if(id==='overview')renderOverview();
+  if(id==='avail'){initDashChips();fillCountry('dCountry');renderDash();}
+  if(id==='book'){updBC();renderBookSide();}
+  if(id==='requests')renderReqTable();
+}
+
+// ═══ INIT ═══
+(function init(){
+  // Ticker
+  const items=[
+    {t:'↑ International air cargo: $3–9/kg · 2026 market range (WebCargo)',hot:true},
+    {t:'↑ India–Europe spot: $4.37–6.00/kg · FAX Index Mar 21 2026',hot:true},
+    {t:'WorldACD: almost half of S. Asia capacity grounded by Middle East conflict',hot:true},
+    {t:'MLE Gateway: 264 MT available daily · 1,849 MT/week · 63 routes open',ok:true},
+    {t:'↑ India–US air freight: $6–8/kg · up 50% · Freightos FAX',hot:true},
+    {t:'3 daily TRV→MLE feeders · 5.5 MT each · total 115.5 MT / week',ok:true},
+    {t:'↑ SE Asia–Europe surpasses $3.50–5.00/kg · up 20% month-on-month',hot:true},
+    {t:'Bonded warehousing at TRV and MLE — own-operated facility',ok:true},
+  ];
+  const d=[...items,...items];
+  document.getElementById('tickerEl').innerHTML=`<div class="ticker-track">${d.map(i=>`<span class="ti ${i.hot?'hot':i.ok?'ok':''}">${i.t}<span class="ti-sep"> · </span></span>`).join('')}</div>`;
+
+  // Sector globe
+  const sg=document.getElementById('sgGrid');
+  if(sg){
+    const secs=Object.keys(SC);
+    sg.innerHTML=secs.map(s=>{
+      const avail=ROUTES.filter(r=>r.sector===s).reduce((a,r)=>a+r.avail_mt,0);
+      return`<div class="sg-spoke" onclick="gp('space')">
+        <div><div class="sg-name">${s.split('/')[0].trim()}</div></div>
+        <div><div class="sg-mt">${Math.round(avail)}t</div><div class="sg-mtl">weekly</div></div>
+      </div>`;}).join('');
+  }
+
+  // Cargo cards
+  const cg=document.getElementById('cargoGrid');
+  if(cg) cg.innerHTML=[
+    {i:'🐟',bg:'#e2f5f0',t:'Seafood & Marine',d:'Kerala coast clusters within sea distance of TRV. Chilled and frozen for Gulf and Singapore markets.',v:'~50 MT/day catchment'},
+    {i:'💊',bg:'#e2ecf8',t:'Pharmaceuticals',d:'Hyderabad, Bengaluru, Mumbai pharma clusters. Cold-chain belly on Emirates and Qatar Airways via MLE.',v:'$30.5B India export base'},
+    {i:'📱',bg:'#f0e8f8',t:'Electronics',d:'Tamil Nadu Apple/Foxconn, Samsung. MLE widebody overflow when MAA is committed.',v:'$38.6B FY25 · +32.5%'},
+    {i:'🌶',bg:'#fdf2e2',t:'Spices & Coffee',d:'Kerala pepper, cardamom, coffee (+40% FY25). Strong demand in Middle East, Europe, Russia.',v:'Coffee: $1.81B · +40%'},
+    {i:'🥭',bg:'#fdf8e2',t:'Fruits & Vegetables',d:'150 MT/day from Kerala airports to Gulf. MLE provides Gulf-independent alternative corridor.',v:'~150 MT/day · Kerala'},
+    {i:'💎',bg:'#f4e8f8',t:'Gems & Jewellery',d:'Surat diamonds, Mumbai jewellery to Dubai and London. High value, low weight — ideal belly.',v:'DXB + LHR primary hubs'},
+  ].map(c=>`<div class="svc"><div class="svc-icon" style="background:${c.bg}">${c.i}</div><div class="svc-title">${c.t}</div><p class="svc-desc">${c.d}</p><div style="font-size:.72rem;font-weight:700;color:var(--n2);margin-top:8px">${c.v}</div></div>`).join('');
+
+  // News
+  const ng=document.getElementById('newsGrid');
+  if(ng) ng.innerHTML=[
+    {tag:'MARKET ALERT',tc:'#aa1a1a',tb:'rgba(170,26,26,.07)',t:'India–Europe rates surge 80% as Middle East conflict grounds 40% of S. Asia capacity',m:'TAC Index · Air Cargo News · March 18–21, 2026',b:'India-origin routes hardest hit globally. Spot rates from $4.37–6.00/kg. MLE corridor remains open and operational.'},
+    {tag:'TRADE',tc:'#0b6b3e',tb:'rgba(11,107,62,.07)',t:'India electronics $38.6B FY25 (+32.5%) — South India airfreight demand accelerates',m:'Ministry of Commerce · DGCI&S · FY2024–25',b:'Tamil Nadu Apple/Foxconn and Samsung manufacturing driving unprecedented South Indian cargo demand.'},
+    {tag:'MLE HUB',tc:'#1f5299',tb:'rgba(31,82,153,.07)',t:'MLE Terminal 1 fully operational — 78,000m² facility with expanded cargo capability',m:'MACL · Velana International · 2025–26',b:'New terminal expands cargo handling. New dedicated cargo terminal under development. Indian Ocean transshipment capacity growing.'},
+  ].map(n=>`<div class="card cps" style="cursor:default">
+    <span style="font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:12px;background:${n.tb};color:${n.tc};display:inline-block;margin-bottom:8px">${n.tag}</span>
+    <div style="font-size:.86rem;font-weight:700;color:var(--n);line-height:1.35;margin-bottom:6px">${n.t}</div>
+    <div style="font-size:.66rem;color:var(--t3);margin-bottom:8px">${n.m}</div>
+    <p style="font-size:.78rem;line-height:1.55">${n.b}</p>
+  </div>`).join('');
+
+  // Date default
+  const dEl=document.getElementById('bDate');if(dEl){const d=new Date();d.setDate(d.getDate()+3);dEl.value=d.toISOString().split('T')[0];}
+  renderRateCards();calcEst();
+})();
+
+// ═══ SPACE ═══
+function setView(v,btn){
+  spaceView=v;
+  document.querySelectorAll('#viewToggle .tgl').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderShuttleBoard();renderSectorSummary();renderSpaceRoutes();
+}
+function setAcFilter(v,btn){
+  spaceAc=v;
+  document.querySelectorAll('#acToggle .tgl').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderSpaceRoutes();
+}
+function sortSp(field){spaceSort=field;renderSpaceRoutes();}
+function fillCountry(selId){
+  const sel=document.getElementById(selId);if(!sel||sel.options.length>1)return;
+  [...new Set(ROUTES.map(r=>r.country))].sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.text=c;sel.appendChild(o);});
+}
+
+function renderShuttleBoard(){
+  const el=document.getElementById('shuttleBoard');if(!el)return;
+  const todayIdx=new Date().getDay();const dayData=SCHED[(todayIdx+6)%7]||SCHED[0];
+  const flights=[
+    {badge:'FLT 1',dep:'05:30',arr:'06:55 MLE',dest:'Middle East · Europe connects',free:dayData.f1.free,conn:dayData.conn},
+    {badge:'FLT 2',dep:'11:00',arr:'12:25 MLE',dest:'SE Asia · CIS · Turkey connects',free:dayData.f2.free,conn:dayData.conn},
+    {badge:'FLT 3',dep:'16:30',arr:'17:55 MLE',dest:'Overflow · general · Europe connects',free:dayData.f3.free,conn:[]},
+  ];
+  el.innerHTML=flights.map((f,i)=>{
+    const pct=((5.5-f.free)/5.5*100).toFixed(0);
+    const sc=f.free<1?{cls:'s-tight',lbl:'Critical'}:f.free<2?{cls:'s-limited',lbl:'Limited'}:{cls:'s-avail',lbl:'Available'};
+    const fomos=[14,6,3][i];
+    return`<div class="flt-row">
+      <span class="fr-badge">${f.badge}</span>
+      <div><div class="fr-time">${f.dep}</div><div class="fr-time-arr">${f.arr}</div></div>
+      <div class="fr-dest">${f.dest}</div>
+      <div class="fr-cap-col">
+        <div class="fr-bar-bg"><div class="fr-bar-f" style="width:${pct}%;background:${f.free<1?'var(--red)':f.free<2?'var(--org)':'var(--n3)'}"></div></div>
+        <div><span class="fr-mt-label" style="color:${f.free<1?'var(--red)':f.free<2?'var(--org)':'var(--grn)'}">${f.free} MT free</span> <span style="font-size:.68rem;color:var(--t3)">of 5.5 MT</span></div>
+      </div>
+      <span class="fr-status-tag ${sc.cls}">${sc.lbl}</span>
+      <div class="fr-book-col">
+        <button class="bk" onclick="gd('book')">Reserve</button>
+        <span class="fomo-lbl">${fomos} forwarders active</span>
+      </div>
+    </div>`;}).join('');
+}
+
+function renderSectorSummary(){
+  const el=document.getElementById('sectorSummary');if(!el)return;
+  const secs=Object.keys(SC);
+  el.innerHTML=secs.map(s=>{
+    const rows=ROUTES.filter(r=>r.sector===s);
+    const belly=rows.reduce((a,r)=>a+r.belly_mt,0);
+    const avail=rows.reduce((a,r)=>a+r.avail_mt,0);
+    const val=spaceView==='daily'?avail/7:avail;
+    const capVal=spaceView==='daily'?belly/7:belly;
+    const pct=(avail/belly*100).toFixed(0);
+    const col=SC[s];
+    return`<div class="ss-card" style="border-top-color:${col}20" onclick="setSpaceSector('${s}',null)">
+      <div class="ss-sector" style="color:${col}">${s.split('/')[0].trim()}</div>
+      <div class="ss-avail">${Math.round(val)}</div>
+      <div class="ss-lbl">MT ${spaceView==='daily'?'avail/day':'avail/week'}</div>
+      <div class="ss-bar-bg"><div class="ss-bar-f" style="width:${pct}%;background:${col}"></div></div>
+      <div class="ss-pct">${pct}% available · ${Math.round(capVal)} MT total</div>
+    </div>`;}).join('');
+}
+
+function initSpaceChips(){
+  const el=document.getElementById('spaceChips');if(!el||el.innerHTML)return;
+  const secs=['All',...Object.keys(SC)];
+  el.innerHTML=secs.map(s=>`<span class="chip ${s==='All'?'active':''}" onclick="setSpaceSector('${s}',this)">${s}</span>`).join('');
+}
+function setSpaceSector(s,btn){
+  spaceSector=s;
+  document.querySelectorAll('#spaceChips .chip').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else document.querySelectorAll('#spaceChips .chip').forEach(c=>{if(c.textContent.trim()===(s==='All'?'All':s))c.classList.add('active');});
+  renderSpaceRoutes();
+}
+
+function renderSpaceRoutes(){
+  const q=(document.getElementById('spSearch')?.value||'').toLowerCase();
+  const ctry=document.getElementById('spCountry')?.value||'';
+  let rows=ROUTES.filter(r=>{
+    if(spaceSector!=='All'&&r.sector!==spaceSector)return false;
+    if(ctry&&r.country!==ctry)return false;
+    if(spaceAc==='wide'&&!r.wide)return false;
+    if(spaceAc==='narrow'&&r.wide)return false;
+    if(q&&![r.iata,r.city,r.country,r.airline,r.fn].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+  rows.sort((a,b)=>b[spaceSort]-(a[spaceSort]||0));
+  const maxA=Math.max(...rows.map(r=>r.avail_mt),1);
+  const tbody=document.getElementById('spaceBody');if(!tbody)return;
+  tbody.innerHTML=rows.map(r=>{
+    const col=SC[r.sector];const bg=SB[r.sector];
+    const rate=RATES[r.sector]?.eco||5.80;
+    const pct=(r.avail_mt/maxA*100).toFixed(0);
+    const dailyVal=spaceView==='daily'?Math.round(r.daily_avail):null;
+    const weeklyVal=Math.round(r.avail_mt);
+    const dailyCap=Math.round(r.daily_belly);const weeklyCap=Math.round(r.belly_mt);
+    return`<tr onclick="gd('book')">
+      <td><div class="td-iata" style="color:${col}">${r.iata}</div><div class="td-sub">${r.city}</div></td>
+      <td style="font-size:.8rem;color:var(--t2)">${r.country}</td>
+      <td style="font-size:.8rem">${r.airline}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t3)">${r.fn}</td>
+      <td><span class="ac-tag ${r.wide?'wide-tag':'narrow-tag'}">${r.wide?'Wide':'Narrow'}</span></td>
+      <td><span class="sec-tag2" style="background:${bg};color:${col}">${r.sector.split('/')[0].trim()}</span></td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600">${dailyCap} MT</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600">${weeklyCap} MT</td>
+      <td><div class="cap-bar"><div class="cb-bg"><div class="cb-f" style="width:${pct}%;background:${col}"></div></div><span class="rate-v" style="color:${col};font-size:.82rem">${weeklyVal} MT</span></div></td>
+      <td><span class="rate-v" style="color:${col}">$${rate.toFixed(2)}</span><span style="font-size:.6rem;color:var(--t3)">/kg</span></td>
+      <td><button class="bk" onclick="event.stopPropagation();bookRoute('${r.iata}')">Book</button></td>
+    </tr>`;}).join('');
+  document.getElementById('spaceCount').textContent=`Showing ${rows.length} routes · ${Math.round(rows.reduce((a,r)=>a+r.belly_mt,0))} MT belly / week · ${Math.round(rows.reduce((a,r)=>a+r.avail_mt,0))} MT available`;
+}
+function bookRoute(iata){
+  gd('book');
+  setTimeout(()=>{const s=document.getElementById('bDest');if(s)[...s.options].forEach(o=>{if(o.value===iata)o.selected=true;});updBC();},60);
+}
+
+// ═══ SHUTTLE ═══
+function renderSched(){
+  const el=document.getElementById('schedGrid');if(!el)return;
+  el.innerHTML=SCHED.map(s=>
+    `<div class="sd-card"><div class="sd-day">${s.d}</div>
+    ${[s.f1,s.f2,s.f3].map((f,i)=>{
+      const fc=f.free<1?'var(--red)':f.free<2?'var(--org)':'var(--grn)';
+      return`<div class="sd-flt" style="${i===2?'border-bottom:none':''}">
+        <div class="sd-fn">FLT ${i+1}</div>
+        <div class="sd-time">${f.t}</div>
+        <div class="sd-free" style="color:${fc}">${f.free} MT free</div>
+      </div>`;}).join('')}
+    <div class="sd-connects">${s.conn.map(c=>`<span class="sd-conn">${c}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ═══ SERVICES ═══
+function renderServices(){
+  const el=document.getElementById('svcGrid');if(!el||el.innerHTML)return;
+  const svcs=[
+    {i:'✈',bg:'#e2ecf8',t:'Air Cargo Shuttle',v:['TRV–MLE','3× daily','5.5 MT/flight'],d:'Dedicated AN-26 feeder connecting South India to MLE\'s global widebody belly network. Three daily departures — morning, midday, and evening windows.'},
+    {i:'🏭',bg:'#e2f2ee',t:'Bonded Warehouse — TRV',v:['CBIC bonded','TRV cargo terminal','Cold room available'],d:'Own-operated customs-bonded storage facility at Thiruvananthapuram Airport cargo terminal. Goods held under bond pending uplift — no import duty incurred during storage. Cold room staging for perishables and pharma.'},
+    {i:'🏭',bg:'#e2f5f0',t:'Bonded Warehouse — MLE',v:['MLE hub','Own-operated','Transshipment'],d:'Own-operated bonded facility at Velana International. Transshipment cargo stored duty-free under customs supervision. Cold chain bays available. Min 2h dwell, max 30 days.'},
+    {i:'📦',bg:'#fdf2e2',t:'Cargo Handling',v:['ULD build-up','Cold chain','Screening'],d:'Full cargo handling at both TRV and MLE — own-operated terminals. Acceptance, screening, ULD build-up, temperature monitoring, documentation. DGR and oversized on request.'},
+    {i:'🚛',bg:'#f0e8f8',t:'Bonded Trucking',v:['Kerala hinterland','CBIC approved','GPS tracked'],d:'CBIC-bonded sealed transport from Kerala production clusters (Kollam, Varkala, Kochi, Kanyakumari) to TRV cargo terminal. Reefer trucks available for cold cargo.'},
+    {i:'📋',bg:'#f8f2e2',t:'Customs Handling',v:['DGFT compliant','Export clearance','SB filing'],d:'Full customs handling — Shipper\'s Bill, export clearance, DGFT documentation at TRV. MLE transshipment customs declarations. CITES, HACCP, pharma certificates.'},
+    {i:'❄',bg:'#e2eef8',t:'Cold Chain',v:['Reefer ULD','+2°C to +8°C','Frozen'],d:'Temperature-controlled handling for seafood, pharma, and perishables. Reefer ULDs. Continuous monitoring from TRV acceptance to MLE transfer. Cold room staging at both ends.'},
+    {i:'🔗',bg:'#f2e2f8',t:'Consolidation',v:['Multi-shipper','Weekly windows','LCL air'],d:'Small exporters pool shuttle space — shared capacity reduces per-kg cost. Weekly consolidation windows per sector: Gulf Mon/Wed, Europe Thu/Sun.'},
+    {i:'🌐',bg:'#e8f5e2',t:'Customs Brokerage',v:['IATA accredited','All commodities','EXIM'],d:'Export documentation, duty drawback, CITES permits, EXIM compliance — TRV and MLE both. Pharma cold-chain compliance, DGR documentation, high value declarations.'},
+  ];
+  el.innerHTML=svcs.map(s=>`<div class="svc">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div class="svc-icon" style="background:${s.bg};margin-bottom:0">${s.i}</div>
+      <div class="svc-title" style="margin-bottom:0">${s.t}</div>
+    </div>
+    <p class="svc-desc">${s.d}</p>
+    <div class="svc-tags" style="margin-top:10px">${s.v.map(v=>`<span class="svc-tag">${v}</span>`).join('')}</div>
+  </div>`).join('');
+}
+
+// ═══ RATES ═══
+// Country rates: eco=Economy, pri=Priority, prm=Premium, dg=DG Economy
+const COUNTRY_RATES = [
+  {country:'UAE',iata:'DXB · AUH · SHJ · DWC',sector:'Middle East',eco:5.80,pri:7.20,prm:8.50,dg:8.30},
+  {country:'Qatar',iata:'DOH',sector:'Middle East',eco:5.80,pri:7.20,prm:8.50,dg:8.30},
+  {country:'Saudi Arabia',iata:'JED · RUH · RSI',sector:'Middle East',eco:5.80,pri:7.20,prm:8.50,dg:8.30},
+  {country:'Bahrain',iata:'BAH',sector:'Middle East',eco:5.60,pri:7.00,prm:8.20,dg:8.10},
+  {country:'UK',iata:'LHR',sector:'Europe',eco:9.00,pri:11.00,prm:13.00,dg:11.50},
+  {country:'Germany',iata:'FRA',sector:'Europe',eco:8.50,pri:10.50,prm:12.50,dg:11.00},
+  {country:'Austria',iata:'VIE',sector:'Europe',eco:8.50,pri:10.50,prm:12.50,dg:11.00},
+  {country:'Switzerland',iata:'ZRH',sector:'Europe',eco:8.80,pri:10.80,prm:13.00,dg:11.30},
+  {country:'Italy',iata:'FCO · MXP',sector:'Europe',eco:8.20,pri:10.20,prm:12.00,dg:10.70},
+  {country:'Turkey',iata:'IST',sector:'Turkey',eco:7.00,pri:8.80,prm:10.50,dg:9.50},
+  {country:'Singapore',iata:'SIN',sector:'Southeast Asia',eco:6.20,pri:7.80,prm:9.20,dg:8.70},
+  {country:'Malaysia',iata:'KUL',sector:'Southeast Asia',eco:5.80,pri:7.20,prm:8.50,dg:8.30},
+  {country:'Thailand',iata:'BKK · DMK',sector:'Southeast Asia',eco:6.00,pri:7.50,prm:9.00,dg:8.50},
+  {country:'Russia',iata:'SVO · VKO',sector:'CIS / Central Asia',eco:8.00,pri:9.80,prm:11.50,dg:10.50},
+  {country:'Kazakhstan',iata:'ALA',sector:'CIS / Central Asia',eco:8.00,pri:9.80,prm:11.50,dg:10.50},
+  {country:'Uzbekistan',iata:'TAS',sector:'CIS / Central Asia',eco:8.00,pri:9.80,prm:11.50,dg:10.50},
+  {country:'Sri Lanka',iata:'CMB',sector:'South Asia',eco:4.80,pri:6.00,prm:7.20,dg:7.30},
+  {country:'Bangladesh',iata:'DAC',sector:'South Asia',eco:4.80,pri:6.00,prm:7.20,dg:7.30},
+  {country:'China',iata:'PVG · PKX · KMG · TFU',sector:'East Asia',eco:7.50,pri:9.20,prm:11.00,dg:10.00},
+  {country:'Azerbaijan',iata:'GYD',sector:'South Caucasus',eco:6.50,pri:8.00,prm:9.50,dg:9.00},
+];
+
+function renderRateCards(){
+  const el=document.getElementById('rateCards');if(!el)return;
+  el.innerHTML=Object.entries(RATES).map(([s,r])=>{
+    const col=SC[s];const up=r.tc==='#aa1a1a';
+    return`<div class="rc" style="border-top-color:${col}">
+      <div class="rc-sec" style="color:${col}">${s}</div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin:10px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--grnb);border-radius:5px">
+          <span style="font-size:.65rem;font-weight:700;color:var(--t3);text-transform:uppercase">Economy</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--n)">$${r.eco.toFixed(2)}<span style="font-size:.65rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--t3)">/kg</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--goldb);border-radius:5px">
+          <span style="font-size:.65rem;font-weight:700;color:var(--t3);text-transform:uppercase">Priority</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--gold)">$${r.pri.toFixed(2)}<span style="font-size:.65rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--t3)">/kg</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--sky);border-radius:5px">
+          <span style="font-size:.65rem;font-weight:700;color:var(--t3);text-transform:uppercase">Premium</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--n2)">$${r.prm.toFixed(2)}<span style="font-size:.65rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--t3)">/kg</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--redb);border-radius:5px">
+          <span style="font-size:.65rem;font-weight:700;color:var(--t3);text-transform:uppercase">DG Economy</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--red)">$${r.dg.toFixed(2)}<span style="font-size:.65rem;font-family:'Plus Jakarta Sans',sans-serif;color:var(--t3)">/kg</span></span>
+        </div>
+      </div>
+      <span class="rc-trend" style="background:${up?'rgba(170,26,26,.08)':'rgba(11,107,62,.08)'};color:${r.tc}">${r.trend}</span>
+    </div>`;}).join('');
+
+  const tb=document.getElementById('countryRateTable');if(!tb)return;
+  let lastSec='';
+  tb.innerHTML=COUNTRY_RATES.map(row=>{
+    const col=SC[row.sector]||'var(--t2)';const bg=SB[row.sector]||'transparent';
+    const hdr=row.sector!==lastSec?(lastSec=row.sector,
+      `<tr style="background:${bg}"><td colspan="7" style="padding:8px 16px;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${col}">${row.sector}</td></tr>`):'';
+    return hdr+`<tr style="border-bottom:1px solid var(--bdr2)" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+      <td style="padding:9px 16px;font-weight:600;color:var(--n)">${row.country}</td>
+      <td style="padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--t3)">${row.iata}</td>
+      <td style="padding:9px 16px"><span class="sec-tag2" style="background:${bg};color:${col}">${row.sector.split('/')[0].trim()}</span></td>
+      <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--grn)">$${row.eco.toFixed(2)}</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+      <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold)">$${row.pri.toFixed(2)}</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+      <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:${col}">$${row.prm.toFixed(2)}</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+      <td style="padding:9px 16px;text-align:right"><span style="font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:700;color:var(--red)">$${row.dg.toFixed(2)}</span><span style="font-size:.65rem;color:var(--t3)">/kg</span></td>
+    </tr>`;}).join('');
+}
+
+function calcEst(){/* removed — no public calculator */}
+
+// ═══ BOOKING CALC ═══
+function dSec(d){const m={DXB:'Middle East',DOH:'Middle East',AUH:'Middle East',SHJ:'Middle East',JED:'Middle East',RUH:'Middle East',RSI:'Middle East',BAH:'Middle East',DWC:'Middle East',LHR:'Europe',FRA:'Europe',VIE:'Europe',ZRH:'Europe',FCO:'Europe',MXP:'Europe',IST:'Turkey',SIN:'Southeast Asia',KUL:'Southeast Asia',BKK:'Southeast Asia',DMK:'Southeast Asia',SVO:'CIS / Central Asia',VKO:'CIS / Central Asia',ALA:'CIS / Central Asia',TAS:'CIS / Central Asia',CMB:'South Asia',DAC:'South Asia',PVG:'East Asia',PKX:'East Asia',TFU:'East Asia',KMG:'East Asia',GYD:'South Caucasus'};return m[d]||'Middle East';}
+function updBC(){
+  const dest=document.getElementById('bDest')?.value||'DXB';
+  const svc=document.getElementById('bSvc')?.value||'Economy';
+  const wt=parseFloat(document.getElementById('bWt')?.value)||500;
+  const vol=parseFloat(document.getElementById('bVol')?.value)||2;
+  const sec=dSec(dest);const r=RATES[sec];
+  const vw=vol*167;const cw=Math.max(wt,vw);
+  const tier=svc.includes('Priority')?'pri':svc.includes('Premium')?'prm':svc.includes('DG')?'dg':'eco';
+  const tierLabel={eco:'Economy',pri:'Priority',prm:'Premium',dg:'DG Economy'}[tier];
+  const tierCol={eco:'var(--grn)',pri:'var(--gold)',prm:'var(--n2)',dg:'var(--red)'}[tier];
+  const rate=r[tier]||r.eco;const total=cw*rate;
+  const el=document.getElementById('bCostBody');if(!el)return;
+  el.innerHTML=`
+  <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span style="color:var(--t2)">Chargeable weight</span><span style="font-family:'JetBrains Mono',monospace;font-weight:500">${cw.toFixed(0)} kg</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span style="color:var(--t2)">Sector</span><span style="font-weight:600">${sec}</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><span style="color:var(--t2)">Tier</span><span style="font-weight:700;color:${tierCol}">${tierLabel}</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:8px"><span style="color:var(--t2)">Rate</span><span style="font-family:'JetBrains Mono',monospace;font-weight:600">$${rate.toFixed(2)}/kg</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bdr);padding-top:8px"><span style="font-weight:700">Estimate</span><span style="font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--n)">$${total.toFixed(0)}</span></div>
+  <div style="font-size:.63rem;color:var(--t3);margin-top:3px">All-in TRV→MLE→${dest}. Confirmed on acceptance.</div>`;
+}
+function renderBookSide(){
+  const ss=document.getElementById('bookSpaceSnap');
+  if(ss)ss.innerHTML=`<div style="font-size:.82rem;color:var(--t2);display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;justify-content:space-between"><span>Today FLT 1 (05:30)</span><span style="font-weight:700;color:var(--red)">0.7 MT left</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Today FLT 2 (11:00)</span><span style="font-weight:700;color:var(--org)">2.1 MT left</span></div>
+    <div style="display:flex;justify-content:space-between"><span>Today FLT 3 (16:30)</span><span style="font-weight:700;color:var(--grn)">3.2 MT left</span></div>
+  </div>`;
+  const ff=document.getElementById('fomoFeed');
+  if(ff)ff.innerHTML=FOMO.map(f=>`<div class="fomo-item"><div class="fi-left"><div class="fi-co">${f.co}</div><div class="fi-dest">${f.mt} MT → ${f.dest}</div></div><div class="fi-ago">${f.ago}</div></div>`).join('');
+}
+
+// ═══ SUBMIT ═══
+function submitReq(){
+  const co=document.getElementById('bCo')?.value.trim();const email=document.getElementById('bEmail')?.value.trim();
+  if(!co||!email){toast('Please enter company name and email.');return;}
+  const id='MLG-'+new Date().getFullYear()+'-'+(String(bCounter++).padStart(3,'0'));
+  const dest=document.getElementById('bDest')?.value||'DXB';
+  const comm=document.getElementById('bComm')?.value||'general';
+  const svc=document.getElementById('bSvc')?.value||'Economy';
+  const wt=document.getElementById('bWt')?.value||'500';
+  const sec=dSec(dest);const r=RATES[sec];
+  const cw=Math.max(parseFloat(wt),parseFloat(document.getElementById('bVol')?.value||'2')*167);
+  const tier=svc.includes('Priority')?'pri':svc.includes('Premium')?'prm':svc.includes('DG')?'dg':'eco';
+  const cost=(cw*(r[tier]||r.eco)).toFixed(0);
+  const b={id,company:co,email,dest,comm,wt,sec,cost,date:document.getElementById('bDate')?.value||'',status:'Pending',created:new Date().toLocaleDateString()};
+  bookings.unshift(b);
+  const subj=encodeURIComponent(`MLE Gateway Cargo — Request ${id}`);
+  const body=encodeURIComponent(`Space Request: ${id}\n\nCompany: ${co}\nEmail: ${email}\nPhone: ${document.getElementById('bPhone')?.value||''}\nType: ${document.getElementById('bType')?.value||''}\nOrigin: TRV — Thiruvananthapuram\nDestination: ${dest}\nCommodity: ${comm}\nWeight: ${wt}kg\nDate: ${b.date}\nService: ${svc}\nHandling: ${document.getElementById('bSpec')?.value||''}\nNotes: ${document.getElementById('bNotes')?.value||''}\n\nTracking ID: ${id}\nEst. cost: $${cost}\nTier rate: $${(r[tier]||r.eco).toFixed(2)}/kg`);
+  window.open(`mailto:info@gorod.agency?subject=${subj}&body=${body}`,'_blank');
+  const cEl=document.getElementById('bookConfirm');const iEl=document.getElementById('bookConfirmId');
+  if(cEl)cEl.style.display='block';if(iEl)iEl.textContent=id;
+  FOMO.unshift({co,dest,mt:(parseFloat(wt)/1000).toFixed(2),ago:'just now'});if(FOMO.length>6)FOMO.pop();
+  renderReqTable();if(document.getElementById('dp-overview').classList.contains('active'))renderOverview();
+  toast(`Request ${id} submitted. Track in My Requests.`);
+}
+
+// ═══ DASHBOARD ═══
+function renderOverview(){
+  document.getElementById('ov-reqs').textContent=bookings.length;
+  if(!chartsOk){initCharts();chartsOk=true;}
+
+  // Reminders
+  const rems=document.getElementById('reminders');
+  if(rems)rems.innerHTML=[
+    {i:'✈',t:'<b>FLT 1 today (05:30)</b> — only 0.7 MT remaining. Book now to secure space.',time:'Closes in ~4h',col:'var(--red)'},
+    {i:'📈',t:'<b>India–EU rates at $4.37+/kg</b> — MLE Gateway at $5.50–7.50 for Europe. Window open.',time:'FAX Index · Mar 21',col:'var(--org)'},
+    {i:'❄',t:'<b>Cold chain slots</b> available Thu & Sat flights — book by 18:00 the day before.',time:'Next: Thu 05:30',col:'var(--n3)'},
+  ].map(r=>`<div class="reminder"><span class="rem-icon">${r.i}</span><div><div class="rem-text" style="color:var(--t1)">${r.t}</div><div class="rem-time" style="color:${r.col};font-weight:600">${r.time}</div></div></div>`).join('');
+
+  // Today's shuttle snapshot
+  const ss=document.getElementById('ovShuttle');
+  if(ss){
+    const todayData=SCHED[(new Date().getDay()+6)%7]||SCHED[0];
+    ss.innerHTML=[
+      {badge:'FLT 1',time:'05:30 → 06:55',free:todayData.f1.free},
+      {badge:'FLT 2',time:'11:00 → 12:25',free:todayData.f2.free},
+      {badge:'FLT 3',time:'16:30 → 17:55',free:todayData.f3.free},
+    ].map(f=>{
+      const col=f.free<1?'var(--red)':f.free<2?'var(--org)':'var(--grn)';
+      const pct=((5.5-f.free)/5.5*100).toFixed(0);
+      return`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--bdr2)">
+        <span style="font-size:.6rem;font-weight:700;background:var(--n);color:#fff;padding:2px 6px;border-radius:3px;white-space:nowrap">${f.badge}</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--n);min-width:100px">${f.time}</span>
+        <div style="flex:1;height:4px;background:var(--sky);border-radius:2px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${col}"></div></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:${col};min-width:60px;text-align:right">${f.free} MT free</span>
+      </div>`;}).join('');
+  }
+
+  // Top available routes
+  const tr=document.getElementById('ovTopRoutes');
+  if(tr){
+    const top=[...ROUTES].sort((a,b)=>b.avail_mt-a.avail_mt).slice(0,7);
+    const maxA=top[0]?.avail_mt||1;
+    tr.innerHTML=top.map(r=>{
+      const col=SC[r.sector];const rate=RATES[r.sector]?.eco||5.80;
+      return`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--bdr2)">
+        <span style="font-family:'DM Serif Display',serif;font-size:.95rem;font-weight:700;color:${col};min-width:40px">${r.iata}</span>
+        <div style="flex:1;height:4px;background:var(--sky);border-radius:2px;overflow:hidden"><div style="width:${(r.avail_mt/maxA*100).toFixed(0)}%;height:100%;background:${col}"></div></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:600;color:${col};min-width:48px;text-align:right">${Math.round(r.avail_mt)}MT</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold);min-width:44px;text-align:right">$${rate.toFixed(2)}</span>
+      </div>`;}).join('');
+  }
+
+  // Recent requests
+  const ovr=document.getElementById('ovReqs');
+  if(ovr)ovr.innerHTML=bookings.length?bookings.slice(0,4).map(b=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bdr2);font-size:.78rem">
+    <span style="font-weight:700;color:var(--n);font-family:'JetBrains Mono',monospace;font-size:.72rem">${b.id}</span>
+    <span style="color:var(--t2)">${b.dest} · ${(parseFloat(b.wt)/1000).toFixed(2)}t</span>
+    <span class="status s-${b.status.toLowerCase().replace(' ','')}"><span class="sdot"></span>${b.status}</span>
+  </div>`).join(''):`<div style="font-size:.82rem;color:var(--t3)">No requests yet. <a href="#" onclick="dp('book')" style="color:var(--n2);font-weight:600">Request space →</a></div>`;
+}
+
+function initCharts(){
+  // Correct totals from CSV: 2642 MT/wk belly, 1849.4 MT/wk available, 264.2 MT/day available
+  const TOT_BELLY=2642, TOT_AVAIL=1849.4, TOT_DAILY=264.2;
+
+  const secLbls=Object.keys(SC);
+  const secAvail=secLbls.map(s=>+ROUTES.filter(r=>r.sector===s).reduce((a,r)=>a+r.avail_mt,0).toFixed(0));
+  const secBelly=secLbls.map(s=>+ROUTES.filter(r=>r.sector===s).reduce((a,r)=>a+r.belly_mt,0).toFixed(0));
+  const secCols=secLbls.map(s=>SC[s]);
+
+  // Sector bar chart — available vs total
+  new Chart(document.getElementById('chartSector'),{
+    type:'bar',
+    data:{
+      labels:secLbls.map(s=>s.split('/')[0].trim()),
+      datasets:[
+        {label:'Available',data:secAvail,backgroundColor:secCols.map(c=>c+'55'),borderColor:secCols,borderWidth:1.5,borderRadius:4},
+        {label:'Booked',data:secBelly.map((b,i)=>b-secAvail[i]),backgroundColor:'rgba(10,25,46,.12)',borderColor:'rgba(10,25,46,.2)',borderWidth:1,borderRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},padding:8,boxWidth:10}},
+        tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(0)} MT`}}},
+      scales:{y:{stacked:true,grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:9},callback:v=>v+'t'}},
+        x:{stacked:true,grid:{display:false},ticks:{font:{size:9},maxRotation:30}}}
+    }
+  });
+
+  // Utilisation donut
+  new Chart(document.getElementById('chartUtil'),{
+    type:'doughnut',
+    data:{labels:['Available','Booked'],datasets:[{data:[TOT_AVAIL,TOT_BELLY-TOT_AVAIL],backgroundColor:['#0b6b3e','#1f5299'],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'72%',
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.toFixed(0)} MT (${(ctx.parsed/TOT_BELLY*100).toFixed(0)}%)`}}}}
+  });
+
+  // Rate trend
+  new Chart(document.getElementById('chartRate'),{
+    type:'line',
+    data:{
+      labels:['Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26'],
+      datasets:[
+        {label:'India–EU',data:[2.57,2.72,2.57,3.10,3.80,4.37],borderColor:'#aa1a1a',backgroundColor:'rgba(170,26,26,.08)',pointRadius:3,pointBackgroundColor:'#aa1a1a',tension:.35,fill:true,borderWidth:2},
+        {label:'India–Gulf',data:[2.10,2.20,2.15,2.60,3.20,3.80],borderColor:'#b5700a',backgroundColor:'rgba(181,112,10,.06)',pointRadius:3,pointBackgroundColor:'#b5700a',tension:.35,fill:false,borderWidth:1.5,borderDash:[4,2]}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{font:{size:9},padding:8,boxWidth:10}},
+        tooltip:{callbacks:{label:ctx=>`$${ctx.parsed.y.toFixed(2)}/kg`}}},
+      scales:{y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{size:9},callback:v=>'$'+v}},
+        x:{grid:{display:false},ticks:{font:{size:9}}}}}
+  });
+}
+
+function initDashChips(){
+  const el=document.getElementById('dashChips');if(!el||el.innerHTML)return;
+  ['all',...Object.keys(SC)].forEach(s=>{const sp=document.createElement('span');sp.className='chip'+(s==='all'?' active':'');sp.textContent=s==='all'?'All sectors':s;sp.onclick=()=>{dashSector=s;document.querySelectorAll('#dashChips .chip').forEach(c=>c.classList.remove('active'));sp.classList.add('active');renderDash();};el.appendChild(sp);});
+}
+function setDashAc(v,btn){dashAc=v;document.querySelectorAll('.dp.active .toggle-wrap .tgl').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDash();}
+function setDashView(v,btn){dashView=v;document.querySelectorAll('#dashViewToggle .tgl').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderDash();}
+function renderDash(){
+  const q=(document.getElementById('dSearch')?.value||'').toLowerCase();
+  const ctry=document.getElementById('dCountry')?.value||'';
+  let rows=ROUTES.filter(r=>{
+    if(dashSector!=='all'&&r.sector!==dashSector)return false;
+    if(ctry&&r.country!==ctry)return false;
+    if(dashAc==='wide'&&!r.wide)return false;
+    if(dashAc==='narrow'&&r.wide)return false;
+    if(q&&![r.iata,r.city,r.country,r.airline].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>b.avail_mt-a.avail_mt);
+  const maxA=Math.max(...rows.map(r=>r.avail_mt),1);
+  const el=document.getElementById('dashAvailRows');if(!el)return;
+  const isDly=dashView==='daily';
+  el.innerHTML=rows.map(r=>{
+    const col=SC[r.sector];const rate=RATES[r.sector]?.eco||5.80;const pct=(r.avail_mt/maxA*100).toFixed(0);
+    const val=Math.round(isDly?r.daily_avail:r.avail_mt);const cap=Math.round(isDly?r.daily_belly:r.belly_mt);
+    const others=Math.floor(Math.random()*4+1);
+    return`<div class="ab-row" onclick="bookRoute('${r.iata}')">
+      <div><div class="ab-iata" style="color:${col}">${r.iata}</div><div class="ab-city">${r.city} · ${r.country}</div></div>
+      <div style="display:flex;align-items:center;gap:6px;flex:1"><div class="ab-bar-bg" style="flex:1"><div class="ab-bar-f" style="width:${pct}%;background:${col}"></div></div></div>
+      <span class="ab-mt">${val} MT</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--t3)">${cap} MT cap</span>
+      <span class="ab-rate">$${rate.toFixed(2)}/kg</span>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+        <button class="bk btn-xs" onclick="event.stopPropagation();bookRoute('${r.iata}')">Book</button>
+        <span class="ab-fomo">${others} others interested</span>
+      </div>
+    </div>`;}).join('');
+}
+
+function filterReqs(f,btn){reqFilter=f;document.querySelectorAll('#reqFilterRow .chip').forEach(c=>c.classList.remove('active'));if(btn)btn.classList.add('active');renderReqTable();}
+function renderReqTable(){
+  const tbody=document.getElementById('reqBody');const em=document.getElementById('reqEmpty');if(!tbody)return;
+  const rows=reqFilter==='all'?bookings:bookings.filter(b=>b.status===reqFilter);
+  em.style.display=rows.length?'none':'block';
+  tbody.innerHTML=rows.map(b=>`<tr onclick="dp('track');setTimeout(()=>{document.getElementById('trackQ').value='${b.id}';doTrack();},50)">
+    <td><span class="req-id">${b.id}</span></td>
+    <td style="font-size:.82rem">${b.company}</td>
+    <td style="font-size:.8rem;color:var(--t2)">TRV→${b.dest}</td>
+    <td style="font-size:.8rem;color:var(--t2)">${b.comm}</td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem">${(parseFloat(b.wt)/1000).toFixed(2)}t</td>
+    <td style="font-size:.76rem;color:var(--t3)">${b.date||'—'}</td>
+    <td><span class="status s-${b.status.toLowerCase().replace(' ','')}"><span class="sdot"></span>${b.status}</span></td>
+    <td style="font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600">$${b.cost}</td>
+    <td><button class="bk btn-xs" onclick="event.stopPropagation();dp('track');setTimeout(()=>{document.getElementById('trackQ').value='${b.id}';doTrack();},50)">Track</button></td>
+  </tr>`).join('');
+}
+
+function doTrack(){
+  const q=document.getElementById('trackQ')?.value.trim().toUpperCase();
+  const b=bookings.find(x=>x.id===q||x.email?.toUpperCase()===q);
+  const el=document.getElementById('trackOut');if(!el)return;
+  if(!b){el.innerHTML=`<div style="font-size:.85rem;color:var(--t3);padding:8px 0">No shipment found. Submit a request to receive a tracking ID.</div>`;return;}
+  const STEPS=['Request received','In process','Reverted','Confirmed'];const SI={'Pending':0,'In Process':1,'Reverted':2,'Confirmed':3};const si=SI[b.status]||0;
+  const smap={'Pending':'s-pending','In Process':'s-inprocess','Reverted':'s-reverted','Confirmed':'s-confirmed'};
+  el.innerHTML=`<div class="card cps">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+      <div><div style="font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--n)">${b.id}</div><div style="font-size:.7rem;color:var(--t3);margin-top:2px">${b.company} · TRV→${b.dest} · ${b.comm} · ${b.wt}kg</div></div>
+      <span class="status ${smap[b.status]}"><span class="sdot"></span>${b.status}</span>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.84rem;color:var(--t2);margin-bottom:14px">TRV → MLE → ${b.dest} · Est. $${b.cost}</div>
+    <div class="tl-row">${STEPS.map((step,i)=>{const cls=i<si?'done':i===si?'cur':'';return`<div class="tl-nd ${cls}"><div class="tl-dot">${i<si?'✓':''}</div><div class="tl-lbl">${step}</div></div>${i<STEPS.length-1?`<div class="tl-connector ${i<si?'done':''}"></div>`:''}`}).join('')}</div>
+    <div style="font-size:.67rem;color:var(--t3);margin-top:10px">Submitted ${b.created} · info@gorod.agency for status updates</div>
+  </div>`;
+}
+
+function doRegister(){
+  const fn=document.getElementById('rFN')?.value.trim();const email=document.getElementById('rEmail')?.value.trim();
+  if(!fn||!email){toast('Please enter name and email.');return;}
+  const co=document.getElementById('rCo')?.value.trim();
+  currentUser={name:fn,company:co,email};
+  document.getElementById('dsSub').textContent=fn;document.getElementById('dhUserLbl').textContent=fn+' · '+co;document.getElementById('dhAv').textContent=fn[0].toUpperCase();
+  document.getElementById('regDone').style.display='block';
+  document.getElementById('regDone').innerHTML=`Account created for <strong>${fn}</strong> (${co}). Welcome to MLE Gateway.`;
+  const subj=encodeURIComponent('MLE Gateway Cargo — New Registration');
+  window.open(`mailto:info@gorod.agency?subject=${subj}&body=${encodeURIComponent(`Name: ${fn}\nEmail: ${email}\nCompany: ${co}`)}`, '_blank');
+  toast(`Welcome, ${fn}. Account active.`);
+}
+
+function toast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+// ── MOBILE HELPERS ──
+function toggleMobMenu(){
+  const d=document.getElementById('navDrawer');
+  d.classList.toggle('open');
+}
+function closeMobMenu(){
+  document.getElementById('navDrawer').classList.remove('open');
+}
+function setMobTab(btn){
+  document.querySelectorAll('.dmn-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
